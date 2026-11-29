@@ -1,0 +1,392 @@
+{
+ "seed": 42,
+ "n": 17880,
+ "n_fraud": 866,
+ "fraud_rate_pct": 4.84,
+ "n_dup_content": 281,
+ "n_clean": 17599,
+ "n_fraud_clean": 856,
+ "missing_pct": {
+  "salary_range": 83.94,
+  "department": 64.37,
+  "required_education": 45.51,
+  "benefits": 40.39,
+  "required_experience": 39.56,
+  "function": 36.16,
+  "industry": 27.48,
+  "employment_type": 19.48,
+  "company_profile": 18.65,
+  "requirements": 15.05,
+  "location": 1.94,
+  "description": 0.01,
+  "title": 0.0,
+  "job_id": 0.0,
+  "telecommuting": 0.0,
+  "has_questions": 0.0,
+  "has_company_logo": 0.0,
+  "fraudulent": 0.0
+ },
+ "median_chars": {
+  "0": 2556.0,
+  "1": 1665.0
+ },
+ "fraud_by_logo": {
+  "0": 15.84,
+  "1": 2.02
+ },
+ "fraud_by_emp": {
+  "Part-time": 9.46,
+  "(missing)": 6.88,
+  "Other": 6.67,
+  "Full-time": 4.26,
+  "Contract": 2.84,
+  "Temporary": 0.84
+ },
+ "split": {
+  "train": {
+   "n": 12319,
+   "fraud": 600
+  },
+  "val": {
+   "n": 2640,
+   "fraud": 128
+  },
+  "test": {
+   "n": 2640,
+   "fraud": 128
+  }
+ },
+ "n_features": {
+  "structured": 117,
+  "text": 20000,
+  "combined": 20117
+ },
+ "best_model": "LightGBM",
+ "tuning": {
+  "Logistic Regression": {
+   "params": {
+    "C": 100
+   },
+   "val_pr_auc": 0.9562,
+   "thr": 0.4487,
+   "val_f1": 0.8973
+  },
+  "Linear SVM": {
+   "params": {
+    "C": 1
+   },
+   "val_pr_auc": 0.9592,
+   "thr": -0.0508,
+   "val_f1": 0.9027
+  },
+  "LightGBM": {
+   "params": {
+    "n_estimators": 800,
+    "num_leaves": 63
+   },
+   "val_pr_auc": 0.9672,
+   "thr": 0.0021,
+   "val_f1": 0.9044
+  }
+ },
+ "test": {
+  "Logistic Regression": {
+   "precision": 0.8358,
+   "recall": 0.875,
+   "f1": 0.855,
+   "pr_auc": 0.9264,
+   "roc_auc": 0.9901,
+   "accuracy": 0.9856,
+   "TP": 112.0,
+   "FP": 22.0,
+   "FN": 16.0,
+   "TN": 2490.0
+  },
+  "Linear SVM": {
+   "precision": 0.8661,
+   "recall": 0.8594,
+   "f1": 0.8627,
+   "pr_auc": 0.9287,
+   "roc_auc": 0.9903,
+   "accuracy": 0.9867,
+   "TP": 110.0,
+   "FP": 17.0,
+   "FN": 18.0,
+   "TN": 2495.0
+  },
+  "LightGBM": {
+   "precision": 0.8162,
+   "recall": 0.8672,
+   "f1": 0.8409,
+   "pr_auc": 0.9385,
+   "roc_auc": 0.9944,
+   "accuracy": 0.9841,
+   "TP": 111.0,
+   "FP": 25.0,
+   "FN": 17.0,
+   "TN": 2487.0
+  }
+ },
+ "always_real_acc": 0.9515,
+ "test_prevalence": 0.0485,
+ "ablation": [
+  {
+   "model": "Logistic Regression",
+   "features": "structured",
+   "n_feat": 117,
+   "val_pr_auc": 0.4367,
+   "precision": 0.4372,
+   "recall": 0.625,
+   "f1": 0.5145,
+   "pr_auc": 0.4865,
+   "roc_auc": 0.9365,
+   "accuracy": 0.9428,
+   "TP": 80,
+   "FP": 103,
+   "FN": 48,
+   "TN": 2409
+  },
+  {
+   "model": "Logistic Regression",
+   "features": "text",
+   "n_feat": 20000,
+   "val_pr_auc": 0.9233,
+   "precision": 0.856,
+   "recall": 0.8359,
+   "f1": 0.8458,
+   "pr_auc": 0.9094,
+   "roc_auc": 0.9879,
+   "accuracy": 0.9852,
+   "TP": 107,
+   "FP": 18,
+   "FN": 21,
+   "TN": 2494
+  },
+  {
+   "model": "Logistic Regression",
+   "features": "combined",
+   "n_feat": 20117,
+   "val_pr_auc": 0.9562,
+   "precision": 0.8358,
+   "recall": 0.875,
+   "f1": 0.855,
+   "pr_auc": 0.9264,
+   "roc_auc": 0.9901,
+   "accuracy": 0.9856,
+   "TP": 112,
+   "FP": 22,
+   "FN": 16,
+   "TN": 2490
+  },
+  {
+   "model": "Linear SVM",
+   "features": "structured",
+   "n_feat": 117,
+   "val_pr_auc": 0.424,
+   "precision": 0.3856,
+   "recall": 0.7109,
+   "f1": 0.5,
+   "pr_auc": 0.4563,
+   "roc_auc": 0.9352,
+   "accuracy": 0.9311,
+   "TP": 91,
+   "FP": 145,
+   "FN": 37,
+   "TN": 2367
+  },
+  {
+   "model": "Linear SVM",
+   "features": "text",
+   "n_feat": 20000,
+   "val_pr_auc": 0.9244,
+   "precision": 0.8607,
+   "recall": 0.8203,
+   "f1": 0.84,
+   "pr_auc": 0.9089,
+   "roc_auc": 0.9854,
+   "accuracy": 0.9848,
+   "TP": 105,
+   "FP": 17,
+   "FN": 23,
+   "TN": 2495
+  },
+  {
+   "model": "Linear SVM",
+   "features": "combined",
+   "n_feat": 20117,
+   "val_pr_auc": 0.9592,
+   "precision": 0.8661,
+   "recall": 0.8594,
+   "f1": 0.8627,
+   "pr_auc": 0.9287,
+   "roc_auc": 0.9903,
+   "accuracy": 0.9867,
+   "TP": 110,
+   "FP": 17,
+   "FN": 18,
+   "TN": 2495
+  },
+  {
+   "model": "LightGBM",
+   "features": "structured",
+   "n_feat": 117,
+   "val_pr_auc": 0.9491,
+   "precision": 0.7669,
+   "recall": 0.7969,
+   "f1": 0.7816,
+   "pr_auc": 0.8884,
+   "roc_auc": 0.9846,
+   "accuracy": 0.9784,
+   "TP": 102,
+   "FP": 31,
+   "FN": 26,
+   "TN": 2481
+  },
+  {
+   "model": "LightGBM",
+   "features": "text",
+   "n_feat": 20000,
+   "val_pr_auc": 0.9394,
+   "precision": 0.8468,
+   "recall": 0.8203,
+   "f1": 0.8333,
+   "pr_auc": 0.9134,
+   "roc_auc": 0.9911,
+   "accuracy": 0.9841,
+   "TP": 105,
+   "FP": 19,
+   "FN": 23,
+   "TN": 2493
+  },
+  {
+   "model": "LightGBM",
+   "features": "combined",
+   "n_feat": 20117,
+   "val_pr_auc": 0.9672,
+   "precision": 0.8162,
+   "recall": 0.8672,
+   "f1": 0.8409,
+   "pr_auc": 0.9385,
+   "roc_auc": 0.9944,
+   "accuracy": 0.9841,
+   "TP": 111,
+   "FP": 25,
+   "FN": 17,
+   "TN": 2487
+  }
+ ],
+ "top_fraud_ngrams": {
+  "link urltoken": 11.879,
+  "link": 8.64,
+  "aptitude staffing": 6.883,
+  "supplier": 6.676,
+  "money": 6.062,
+  "income": 5.888,
+  "phonetoken": 5.815,
+  "hotel": 5.688,
+  "the hotel": 5.618,
+  "csr": 5.555,
+  "urltoken": 5.499,
+  "bottom line": 5.468
+ },
+ "top_real_ngrams": {
+  "commission": -5.422,
+  "client": -5.167,
+  "will": -4.729,
+  "web": -4.613,
+  "50": -4.603,
+  "growing": -4.316,
+  "work independently": -4.106,
+  "experience": -4.036
+ },
+ "top_fraud_struct": {
+  "industry_Oil & Energy": 2.983,
+  "country_AU": 2.733,
+  "required_education_Doctorate": 2.532,
+  "industry_Accounting": 2.488,
+  "country_ES": 2.488,
+  "country_PL": 2.471,
+  "country_US": 2.34,
+  "function_Finance": 1.858
+ },
+ "top_real_struct": {
+  "country_GR": -4.848,
+  "industry_Internet": -4.147,
+  "function_Health Care Provider": -3.763,
+  "country_NZ": -3.267,
+  "employment_type_Temporary": -3.018,
+  "industry_Education Management": -2.591
+ },
+ "lgbm_top_gain": {
+  "num__logchars_company_profile": 37796.4,
+  "txt__encouraged to": 14742.7,
+  "txt__facilitating": 5694.2,
+  "txt__focus is": 5628.8,
+  "num__has_company_logo": 3893.4,
+  "txt__computer": 3229.1,
+  "cat__country_US": 2732.1,
+  "txt__benefits": 2716.5,
+  "cat__required_education_Bachelor's Degree": 2311.5,
+  "txt__growing": 2245.7
+ },
+ "n_fp": 25,
+ "fp_examples": [
+  {
+   "title": "Surveyors / Order Takers",
+   "location": "US, AZ, Phoenix",
+   "employment_type": "Part-time",
+   "industry": "Consumer Services",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "salary_range": "20000-27000",
+   "company_profile_missing": "True",
+   "score": "0.8412168080715821"
+  },
+  {
+   "title": "Office PA/Receptionist",
+   "location": "US, TN, BRENTWOOD",
+   "employment_type": "Full-time",
+   "industry": "Health, Wellness and Fitness",
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "salary_range": "1000-2000",
+   "company_profile_missing": "True",
+   "score": "0.8385653497812043"
+  },
+  {
+   "title": "Data Entry/Customer Service Rep",
+   "location": "US, CT, Danbury",
+   "employment_type": "Full-time",
+   "industry": NaN,
+   "has_company_logo": "0",
+   "has_questions": "1",
+   "salary_range": "0-0",
+   "company_profile_missing": "True",
+   "score": "0.5041581711432424"
+  },
+  {
+   "title": "Part-Time Administrative/Data Entry I",
+   "location": "US, CA, Dana Point",
+   "employment_type": "Part-time",
+   "industry": "Consumer Services",
+   "has_company_logo": "0",
+   "has_questions": "1",
+   "salary_range": "9000-12000",
+   "company_profile_missing": "True",
+   "score": "0.36108828481433597"
+  },
+  {
+   "title": "DRIVER ",
+   "location": "CA, AB, EDMONTON",
+   "employment_type": NaN,
+   "industry": NaN,
+   "has_company_logo": "0",
+   "has_questions": "0",
+   "salary_range": NaN,
+   "company_profile_missing": "True",
+   "score": "0.13264527463889597"
+  }
+ ],
+ "fp_no_logo_share": 0.88,
+ "fp_missing_profile_share": 0.96
+}
