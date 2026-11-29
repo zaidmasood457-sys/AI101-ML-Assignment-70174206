@@ -1,0 +1,229 @@
+% Replica of the instructor-provided Report_Template_Two_Column (A4, 10 pt, two columns, IEEE-style)
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,left=17.5mm,right=17.5mm,top=16mm,bottom=17mm,columnsep=6.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=3pt]{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\sisetup{detect-all}
+\definecolor{secgray}{gray}{0.20}
+\titleformat{\section}{\large\bfseries\color{secgray}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.05}
+\pagestyle{plain}
+\emergencystretch=1.5em
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\header}[2]{%
+\twocolumn[{%
+\begin{center}
+{\footnotesize\scshape The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[1pt]
+{\Large\bfseries Task #1: #2}\\[4pt]
+{\large Zaid Masood \quad$|$\quad Roll No. 70174206 \quad$|$\quad Section A}\\[3pt]
+{\footnotesize Repository: \texttt{github.com/zaidmasood457-sys/AI101-ML-Assignment-70174206} \quad$|$\quad Instructor: Dr. Muhammad Awais}
+\end{center}
+\vspace{-2pt}\hrule\vspace{8pt}
+}]}
+\begin{document}
+\header{B3}{Predicting Star Ratings of E-Commerce Clothing Reviews}
+
+\section{Introduction}
+Online retailers receive thousands of free-text reviews. Predicting the star rating from the text helps triage
+unhappy customers, monitor product quality, and score reviews that arrive without a rating. We combined TF-IDF of the
+review with reviewer and product features, then compared multinomial Logistic Regression, a linear SVM and LightGBM, each
+with and without class weighting. We also ran a structured/text/combined ablation and re-framed the task as 3 sentiment
+classes. \textbf{Main finding:} the best model (LightGBM, balanced, chosen on validation) reached test macro-F1 0.4591
+and ordinal MAE 0.4685 stars; 82.7\,\% of its errors were off by exactly one star. The 3-class version reached macro-F1
+0.6404 and accuracy 0.8218.
+
+\section{Problem Statement}
+Given one review $\mathbf{x}$ (title + text, reviewer age, positive-feedback count, product division, department and
+class), learn $f:\mathbf{x}\mapsto y\in\{1,\dots,5\}$ stars. This is supervised 5-class ordinal classification. Success is
+measured by macro-F1 (primary), with accuracy, weighted-F1, per-class recall and ordinal MAE (mean $|\hat y-y|$ in stars)
+also reported. Constraints: heavy skew towards 5$\star$ (55.38\,\%), ambiguous neighbouring labels, and a leakage
+trap. \textbf{Leakage rule:} \texttt{Recommended IND} is never used as an input. The customer fills it in at the same
+moment as the rating, so it is unavailable at prediction time and is almost a copy of the label: it is ticked for
+1.8\,\% of 1$\star$ reviews but 99.8\,\% of 5$\star$ reviews ($r=0.793$).
+
+\section{Dataset Used}
+\emph{Women's E-Commerce Clothing Reviews}~[1] (Kaggle \texttt{nicapotato}, CC0) contains 23{,}486 anonymised reviews from
+a real retailer, with 10 columns: clothing ID, age, title, review text, rating, recommended, positive-feedback count, and
+division/department/class names. Cleaning: we dropped the \textbf{845 reviews with empty text} and 1 duplicate
+(23{,}486$\rightarrow$22{,}640), and merged the title (missing in 3810 rows) with the text. Missing product categories
+(14 rows) became their own category. Kaggle was unreachable from our environment, so the notebook reads a GitHub copy
+with the identical 23{,}486 rows and rating counts (\texttt{data/README.md}).
+
+\section{Dataset Statistics}
+Table~\ref{tab:stats} summarises the data. Ratings are skewed: 3.63\,\% 1$\star$, 6.84\,\% 2$\star$, 12.47\,\% 3$\star$,
+21.68\,\% 4$\star$ and 55.38\,\% 5$\star$ (Fig.~\ref{fig:eda}a). Review length hardly depends on the rating (mean 60.6 words
+for 5$\star$ vs.\ 67.6 for 3$\star$; Fig.~\ref{fig:eda}b). Reviewers are 43.3 years old on average. Mean ratings by
+department range only from 3.84 (Trend) to 4.28 (Bottoms).
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Dataset statistics.}\label{tab:stats}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Property & Value \\
+\midrule
+Reviews (raw $\rightarrow$ cleaned) & 23{,}486 $\rightarrow$ 22{,}640 \\
+Inputs (numeric / categorical / text) & 2 (+length) / 3 / 1 \\
+Classes 1$\star$--5$\star$ (count) & 821 / 1549 / 2823 / 4908 / 12{,}539 \\
+Missing: review text / title / categories & 845 / 3810 / 14 \\
+Review length (words, mean 1$\star$--5$\star$) & 61.4 / 65.3 / 67.6 / 66.5 / 60.6 \\
+TF-IDF vocabulary (uni+bi-grams) & 30{,}000 \\
+Train / validation / test & 15{,}848 / 3396 / 3396 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/rep_b3_eda.pdf}
+\caption{(a) Rating distribution after cleaning. (b) Review length (words) per rating.}\label{fig:eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised multi-class (ordinal) classification. \emph{Multinomial Logistic Regression} (softmax) is the probabilistic
+linear baseline; a \emph{Linear SVM} (one-vs-rest) is a strong large-margin text classifier; \emph{LightGBM} (multiclass)
+is a non-linear tree ensemble. Each model is trained with \texttt{class\_weight}=None and =\texttt{balanced}. One
+\texttt{ColumnTransformer} builds the features: TF-IDF of title+text (uni- and bi-grams, 30{,}000 features,
+\texttt{min\_df}=2, sublinear tf); Age, $\log(1+$feedback count$)$ and review length (median-imputed, standardised); and
+one-hot Division, Department and Class.
+
+\subsection{Data Split Approach}
+Stratified 70/15/15 split into train/validation/test (15{,}848/3396/3396) with seed 42. All transformers are fitted on the
+training split only. Each configuration is fitted on train and scored by validation macro-F1. The best model and class
+weighting are chosen on validation, and the test split is used once. The ablation and the 3-class model are re-tuned on
+validation in the same way.
+
+\subsection{Parameter Settings}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Hyperparameters (selected on validation macro-F1; None / balanced).}\label{tab:hp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.2cm}L{3.5cm}L{2.5cm}@{}}
+\toprule
+Model & Search space / fixed & Selected (val macro-F1) \\
+\midrule
+LogReg & $C$: 0.3, 1, 3, 10; softmax, lbfgs & $C$=10 (0.4542) / $C$=3 (0.4790) \\
+Lin.\ SVM & $C$: 0.03, 0.1, 0.3, 1; OvR, hinge & $C$=1 (0.4547) / $C$=0.3 (0.4778) \\
+LightGBM & trees: 300, 700; leaves: 15, 31; lr 0.05, col.\ 0.3, row 0.8 & 300, 15 (0.4616) / 300, 15 (0.4819)$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:res} compares all models on the same 3396 test reviews, Table~\ref{tab:abl} gives the ablation and the
+3-class re-framing, and Fig.~\ref{fig:res} shows the confusion matrices of the selected model.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Test results (cw = class weight; MAE = ordinal MAE in stars; R1/R5 = recall of 1$\star$/5$\star$). $\dagger$ = selected on validation; best in bold.}\label{tab:res}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & cw & Acc & M-F1 & W-F1 & MAE & R1 & R5 \\
+\midrule
+LogReg & None & 0.6472 & 0.4464 & 0.6324 & 0.4326 & 0.2033 & 0.8767 \\
+LogReg & bal. & 0.6372 & \textbf{0.4799} & 0.6443 & 0.4385 & \textbf{0.3659} & 0.7990 \\
+SVM & None & 0.6481 & 0.4441 & 0.6290 & 0.4417 & 0.2114 & 0.8926 \\
+SVM & bal. & \textbf{0.6525} & 0.4730 & \textbf{0.6453} & \textbf{0.4332} & 0.3252 & 0.8671 \\
+LGBM & None & 0.6481 & 0.4314 & 0.6206 & 0.4582 & 0.1707 & \textbf{0.9139} \\
+LGBM$^\dagger$ & bal. & 0.6178 & 0.4591 & 0.6267 & 0.4685 & 0.3496 & 0.7757 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Ablation and 3-class re-framing (selected LightGBM, balanced; test set). Per-class recall of the 5-class model:
+1$\star$ 0.3496, 2$\star$ 0.3147, 3$\star$ 0.3986, 4$\star$ 0.4810, 5$\star$ 0.7757.}\label{tab:abl}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Setting & Accuracy & Macro-F1 & Weighted-F1 & Ord.\ MAE \\
+\midrule
+Structured only & 0.2647 & 0.2020 & 0.3064 & 1.5103 \\
+Text only & 0.6352 & 0.4603 & 0.6374 & 0.4426 \\
+Combined & 0.6178 & 0.4591 & 0.6267 & 0.4685 \\
+\midrule
+3-class (trained) & \textbf{0.8218} & \textbf{0.6404} & \textbf{0.8282} & -- \\
+5-class $\rightarrow$ 3 & 0.8127 & 0.6108 & 0.8157 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/rep_b3_results.pdf}
+\caption{Test confusion matrices of the selected LightGBM: (a) 5 classes, (b) 3 classes (negative 1--2, neutral 3,
+positive 4--5). Colour = row-normalised share.}\label{fig:res}
+\end{figure}
+
+\subsection{Analysis}
+\textbf{Adjacent confusions.} The selected model makes 1298 errors; 1073 of them (82.7\,\%) are off by one star, and
+only 225 by two or more. The most confused pair is 4$\star\leftrightarrow$5$\star$ (588 reviews), followed by
+3$\leftrightarrow$4 (224) and 2$\leftrightarrow$3 (187). This is mainly \emph{label ambiguity}, not a modelling failure. A
+4$\star$ and a 5$\star$ review read equally positive (``soft and silky, true to size''), and choosing 4 or 5 is a personal
+habit that is not in the text. Confusing 1$\star$ with 5$\star$ would be a failure, but that is rare (7 + 10 reviews in Fig.~\ref{fig:res}a).
+
+\textbf{Structured features.} They add nothing: structured-only macro-F1 is 0.2020, and combined (0.4591) is no better
+than text-only (0.4603). Age, feedback count and department barely relate to satisfaction (department means
+3.84--4.28). The review text carries the signal.
+
+\textbf{Class weighting.} Balancing raised test macro-F1 for every model (+0.0335 LogReg, +0.0289 SVM, +0.0277 LightGBM) by
+lifting 1$\star$ recall (e.g.\ +0.1789 for LightGBM) at the cost of 5$\star$ recall ($-0.1382$). Accuracy fell for
+LogReg ($-0.0100$) and LightGBM ($-0.0303$) and rose slightly for the SVM ($+0.0044$). On the test set the balanced LogReg
+scored the highest macro-F1 (0.4799), so selecting on one validation split is noisy.
+
+\textbf{3-class framing.} Negative/neutral/positive raises macro-F1 to 0.6404 and accuracy to 0.8218. Negative reviews are
+caught with recall 0.5577 and positive ones with 0.9133. For a business this is more useful: the task is to route unhappy
+customers and flag problem products, and the 4-vs-5 distinction is neither reliable nor actionable.
+
+\textbf{Misclassified reviews.} (i) True 5$\star$, predicted 3$\star$: ``\ldots typically I am quite disappointed\ldots
+makes me look goofy. but this one is the exception''. Negative words describe \emph{other} products. (ii) True 2$\star$,
+predicted 4$\star$: ``the fabric and details are beautiful, but\ldots I looked huge''. (iii) True 1$\star$, predicted
+3$\star$: ``The cut and color\ldots is awesome. however\ldots the zipper broke''. Contrast (``but'', ``however'') and
+praise mixed with one decisive defect defeat bag-of-n-gram models, which average the sentiment.
+
+\section{Conclusion}
+Review text alone drives rating prediction, and most errors are between neighbouring stars because the labels themselves are
+ambiguous. Class weighting helps the rare low ratings, and a 3-class framing (macro-F1 0.6404) is more reliable and more
+useful. Next we would use contextual embeddings or a fine-tuned transformer to handle contrast, and an ordinal loss.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, Claude Opus 5.5) for writing the notebook code (cleaning, feature pipelines, validation tuning
+with and without class weights, ablation, 3-class re-framing, error analysis and plots) and for drafting the text of every
+report section. The following parts were generated or substantially assisted by AI: all notebook cells and all report
+sections. I verified this content by re-running the notebook from top to bottom and checking every number in this report
+against the notebook outputs and \texttt{results\_B3.json}. All experiments, results and analysis in this report were
+produced and checked by me, and I take full responsibility for this work.
+
+{\footnotesize
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=1pt]
+\item nicapotato, ``Women's E-Commerce Clothing Reviews,'' Kaggle, 2018. \url{https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews}
+\item F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol.~12, pp.~2825--2830, 2011.
+\item G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Proc.\ NeurIPS}, 2017.
+\end{enumerate}}
+\end{document}
