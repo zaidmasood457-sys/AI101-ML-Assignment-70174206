@@ -1,0 +1,21 @@
+# datasets are not committed (see each task's data/README.md)
+*/data/*.csv
+*/data/*.xlsx
+*.pt
+*.h5
+*.pkl
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.aux
+*.log
+*.out
+# C3 large artefacts
+C3_Image_Captioning/data/Flicker8k_Dataset/
+C3_Image_Captioning/data/*.txt
+C3_Image_Captioning/features/
+C3_Image_Captioning/checkpoints/
+C3_Image_Captioning/weights/*.pth
+C1_English_Urdu_NMT/C1_outputs/model1.pt
+C1_English_Urdu_NMT/C1_outputs/spm/train.*.txt

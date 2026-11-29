@@ -1,0 +1,25 @@
+# Versions used to produce the saved notebook outputs (Python 3.13; the code also targets the course Python 3.11 env)
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+networkx==3.7
+lightgbm==4.7.0
+ucimlrepo==0.0.7
+torch==2.15.0
+torchvision==0.29.2
+timm==1.0.31
+nltk==3.10.4
+pillow
+jupyter
+ipykernel
+transformers
+datasets
+sentencepiece
+sacrebleu
+sacremoses
+rouge-score
+arabic-reshaper
+python-bidi
