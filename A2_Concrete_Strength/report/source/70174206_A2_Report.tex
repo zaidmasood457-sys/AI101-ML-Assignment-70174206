@@ -1,0 +1,221 @@
+% Replica of the instructor-provided Report_Template_Two_Column (A4, 10 pt, two columns, IEEE-style)
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,left=17.5mm,right=17.5mm,top=16mm,bottom=17mm,columnsep=6.5mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=3pt]{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\sisetup{detect-all}
+\definecolor{secgray}{gray}{0.20}
+\titleformat{\section}{\large\bfseries\color{secgray}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.05}
+\pagestyle{plain}
+\emergencystretch=1.5em
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\header}[2]{%
+\twocolumn[{%
+\begin{center}
+{\footnotesize\scshape The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[1pt]
+{\Large\bfseries Task #1: #2}\\[4pt]
+{\large Zaid Masood \quad$|$\quad Roll No. 70174206 \quad$|$\quad Section A}\\[3pt]
+{\footnotesize Repository: \texttt{github.com/zaidmasood457-sys/AI101-ML-Assignment-70174206} \quad$|$\quad Instructor: Dr. Muhammad Awais}
+\end{center}
+\vspace{-2pt}\hrule\vspace{8pt}
+}]}
+\begin{document}
+\header{A2}{Predicting Concrete Compressive Strength}
+
+\section{Introduction}
+Compressive strength is the main acceptance criterion for structural concrete, but a laboratory test takes up to 28 days.
+A model that predicts strength from the mix design and age would let engineers screen mixes before casting and reduce
+costly trial batches. We cleaned the UCI concrete data and engineered the water/cement ratio and log(age). We then
+tuned four models against a linear baseline using 5-fold CV, with and without the engineered features.
+\textbf{Main finding:} Gradient Boosting with the engineered features reached a test RMSE of 4.256\,MPa ($R^2=0.939$), 62.0\,\%
+lower than linear regression on the raw inputs (11.191\,MPa).
+
+\section{Problem Statement}
+Given $\mathbf{x}\in\mathbb{R}^{8}$ (cement, blast-furnace slag, fly ash, water, superplasticiser, coarse and fine aggregate
+in kg/m$^3$, and age in days) for one specimen, learn $f:\mathbf{x}\mapsto y\in\mathbb{R}$, the compressive strength in MPa.
+This is supervised regression. Success is measured by test RMSE (primary), MAE and $R^2$, plus 5-fold CV RMSE. Constraints: the
+relationship is strongly non-linear (rapid early strength gain that levels off), age is heavily skewed and takes only
+14 distinct values, and only about 1{,}000 samples are available.
+
+\section{Dataset Used}
+The Concrete Compressive Strength dataset~[1] (UCI id 165, I-C.~Yeh, CC BY 4.0) contains laboratory tests of concrete
+cylinders collected from published experiments~[2]. All 8 inputs and the target are numeric with no missing values.
+Cleaning: we removed \textbf{25 exact duplicate rows} (1030\,$\rightarrow$\,1005), because duplicates could fall on both
+sides of the split and leak test examples into training. We then added two features: \emph{w/c} = water/cement
+(Abrams' law~[4]) and \emph{log(age)}. These are row-wise formulas with no fitted statistics, so they cannot leak.
+Standardisation is fitted inside each pipeline. The UCI website was unreachable from our compute environment, so the
+notebook reads a verified copy (\texttt{data/concrete.csv}, identical rows and summary statistics; strength stored
+with 2 decimals) and falls back to \texttt{ucimlrepo}.
+
+\section{Dataset Statistics}
+Table~\ref{tab:stats} summarises the cleaned data. Age is strongly right-skewed (skewness 3.25; 41.7\,\% of samples are
+28-day tests). Pearson correlation with strength is highest for log(age) (0.563), w/c ($-0.489$) and cement (0.488), but
+only 0.337 for raw age. Fig.~\ref{fig:eda} shows the saturating age curve and the inverse w/c trend.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Dataset statistics.}\label{tab:stats}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Property & Value \\
+\midrule
+Samples (raw $\rightarrow$ after removing duplicates) & 1030 $\rightarrow$ 1005 \\
+Features (numeric / categorical / text) & 8 (+2 engineered) / 0 / 0 \\
+Target range (MPa) & 2.33 -- 82.6 \\
+Target mean $\pm$ sd (MPa) & 35.25 $\pm$ 16.28 \\
+Age: distinct values / skewness & 14 / 3.25 \\
+Missing values (\%) & 0 \\
+Train / validation / test & 804 / 5-fold CV / 201 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/rep_a2_eda.pdf}
+\caption{Strength vs.\ age (log scale, orange = median per age) and vs.\ water/cement ratio, all 1005 samples.}\label{fig:eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised regression. \emph{Linear Regression} is the baseline. \emph{Polynomial + Ridge} adds interactions and
+curvature with L2 control. \emph{Random Forest} and \emph{Gradient Boosting} model non-linear interactions without
+assumptions. An \emph{MLP regressor} (target standardised) is the neural model. Each model is trained on two feature
+sets: \textbf{base} (8 raw inputs) and \textbf{engineered} (8 + w/c + log(age)).
+
+\subsection{Data Split Approach}
+After de-duplication: 80/20 random train/test split (804/201) with seed 42 (NumPy, \texttt{random}, scikit-learn).
+Hyperparameters were tuned with \texttt{GridSearchCV} on 5 shuffled folds of the training set (seed 42), minimising RMSE;
+each model was tuned separately for each feature set. The best configuration was chosen by CV RMSE. Scalers,
+polynomial expansion and target scaling sit inside \texttt{Pipeline}s, so they are fitted only on training folds. The
+test set was used once.
+
+\subsection{Parameter Settings}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Hyperparameter settings (5-fold grid search; selected value for base / engineered features).}\label{tab:hp}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.25cm}L{3.5cm}L{2.45cm}@{}}
+\toprule
+Model & Search space & Selected (base / eng.) \\
+\midrule
+Linear & none (OLS on standardised inputs) & -- \\
+Poly + Ridge & degree: 1, 2, 3; $\alpha$: 0.01, 0.1, 1, 10, 100 & deg 3, $\alpha$=1 / deg 3, $\alpha$=10 \\
+RF & 300 trees; depth: None, 10, 20; min leaf: 1, 2, 4; max features: 0.33, 0.66, 1.0 & 20, 1, 0.66 / None, 1, 0.66 \\
+GB & trees: 300, 600, 1000; lr: 0.03, 0.1; depth: 3, 4, 5; subsample: 0.8, 1.0 & 1000, 0.03, 3, 0.8 / 600, 0.03, 4, 0.8 \\
+MLP & hidden: (64), (64,32), (128,64); $\alpha$: $10^{-4}$, $10^{-3}$, $10^{-2}$; lr: 0.001, 0.003; Adam, ReLU, early stopping (10\,\% val., patience 50), max 3000 epochs & (128,64), $\alpha$=$10^{-3}$, lr 0.003 (both) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results and Analysis}
+\subsection{Results}
+Table~\ref{tab:res} reports every model and feature set on the same 201 test samples. Fig.~\ref{fig:res} shows the
+predicted-vs-actual and residual plots.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Test-set results (MPa) and 5-fold CV RMSE (mean $\pm$ std) on the training set. Best value in bold;
+$\dagger$ = selected on CV.}\label{tab:res}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Features & MAE & RMSE & $R^2$ & CV RMSE \\
+\midrule
+Linear & base & 8.895 & 11.191 & 0.580 & 10.202 $\pm$ 0.153 \\
+Linear & eng. & 5.769 & 7.448 & 0.814 & 6.852 $\pm$ 0.178 \\
+Poly+Ridge & base & 4.699 & 6.481 & 0.859 & 6.482 $\pm$ 0.241 \\
+Poly+Ridge & eng. & 3.765 & 5.458 & 0.900 & 5.297 $\pm$ 0.402 \\
+RF & base & 3.516 & 5.184 & 0.910 & 5.260 $\pm$ 0.422 \\
+RF & eng. & 3.399 & 4.940 & 0.918 & 5.130 $\pm$ 0.338 \\
+GB & base & 3.056 & 4.400 & 0.935 & 4.585 $\pm$ 0.458 \\
+GB$^\dagger$ & eng. & \textbf{2.813} & \textbf{4.256} & \textbf{0.939} & \textbf{4.423} $\pm$ 0.349 \\
+MLP & base & 3.865 & 5.706 & 0.891 & 5.180 $\pm$ 0.383 \\
+MLP & eng. & 2.987 & 4.317 & 0.938 & 4.806 $\pm$ 0.439 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/rep_a2_results.pdf}
+\caption{Test set: (a) predicted vs.\ actual strength and (b) residuals (actual $-$ predicted) vs.\ age for linear
+regression (base, blue) and Gradient Boosting (engineered, orange).}\label{fig:res}
+\end{figure}
+
+\subsection{Analysis}
+\textbf{Why the linear baseline under-performs.} Linear regression on raw inputs explains only $R^2=0.580$ of the test
+variance. Its key assumption, a \emph{linear} relation between inputs and target, is violated. Strength rises steeply in
+the first weeks and then levels off, so one slope on age over-predicts young samples (mean training residual
+$-13.19$\,MPa at 1--3 days) and under-predicts 29--56-day samples ($+8.37$\,MPa). This curvature is visible in
+Fig.~\ref{fig:res}b. Adding log(age) and log(age)$^2$ alone lifts training $R^2$ from 0.610 to 0.822. Constant error
+variance is also violated: $|$residual$|$ grows with the fitted value (Spearman $\rho=0.224$, $p=1.5\times10^{-10}$).
+
+\textbf{Did the engineered features help every model?} They lowered test RMSE for all five models, but unevenly
+(test\,/\,CV $\Delta$RMSE): Linear $-3.744$\,/\,$-3.350$, Poly+Ridge $-1.023$\,/\,$-1.185$, MLP $-1.389$\,/\,$-0.374$,
+RF $-0.244$\,/\,$-0.130$, GB $-0.144$\,/\,$-0.162$\,MPa. Linear models gain most because the features supply exactly what they cannot represent:
+log(age) linearises the age curve and w/c turns a multiplicative interaction into one variable. Tree splits are invariant
+to monotone transforms, so log(age) adds nothing for RF and GB, and they already approximate the water--cement
+interaction with several splits. Their small gain comes from the ratio alone. The MLP could learn these mappings, but
+the explicit features make it easier to fit on 804 samples.
+
+\textbf{Largest errors and feature importance.} The best model's test MAE is 2.80\,MPa for 1--7-day samples, which is
+13.28\,\% of their mean strength. That compares with 8.67\,\% at 14--28 days and 4.23\,\% at 56--365 days, so
+\emph{relative} error is largest for very young concrete, whose early strength depends on cement chemistry and curing
+conditions not in the data. \emph{Absolute} error grows with strength (MAE 2.10\,MPa below 20\,MPa vs.\ 4.56\,MPa above
+60\,MPa). Seven of the ten largest errors are 28-day tests, the most common and most varied age group. Permutation
+importance (increase in test RMSE when shuffled) ranks w/c first (9.434\,MPa), then log(age) (4.690), age (4.141), slag
+(3.802), water (1.722) and superplasticiser (1.582). Fly ash and coarse aggregate matter least. For an engineer, this
+confirms Abrams' law: the water/cement ratio and curing age control strength, and slag is the most influential
+supplementary binder.
+
+\textbf{Limitations.} Specimens of the same mix tested at several ages can fall in both train and test; a split grouped
+by mix would give a stricter estimate. With 201 test samples, CV RMSE std (0.15--0.46\,MPa) shows that close models
+(GB vs.\ MLP, engineered) are not clearly different.
+
+\section{Conclusion}
+Non-linear models with the engineered w/c ratio and log(age) worked best: Gradient Boosting reached test RMSE
+4.256\,MPa and $R^2=0.939$. A plain linear model fails because strength is not linear in age. Next we would try a split
+grouped by mix, monotonic constraints on age, and prediction intervals (quantile boosting) for safety-critical use.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, Claude Opus 5.5) for writing the notebook code (data loading, feature engineering, pipelines,
+grid searches, diagnostics and plots) and for drafting the text of every report section. The following parts were
+generated or substantially assisted by AI: all notebook cells and all report sections. I verified this content by
+re-running the notebook from top to bottom and checking every number in this report against the notebook outputs and
+\texttt{results\_A2.json}. All experiments, results and analysis in this report were produced and checked by me, and I
+take full responsibility for this work.
+
+{\footnotesize
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=1pt]
+\item I-C. Yeh, ``Concrete Compressive Strength,'' UCI Machine Learning Repository, 1998. \url{https://doi.org/10.24432/C5PK67}
+\item I-C. Yeh, ``Modeling of strength of high-performance concrete using artificial neural networks,'' \emph{Cement and
+Concrete Research}, vol.~28, no.~12, pp.~1797--1808, 1998.
+\item F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol.~12, pp.~2825--2830, 2011.
+\item D. A. Abrams, ``Design of concrete mixtures,'' Bulletin~1, Structural Materials Research Laboratory, Lewis
+Institute, Chicago, 1918.
+\end{enumerate}}
+\end{document}
