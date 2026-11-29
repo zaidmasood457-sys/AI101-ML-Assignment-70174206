@@ -1,0 +1,220 @@
+% Replica of the instructor-provided Report_Template_Two_Column (A4, 10 pt, two columns, IEEE-style)
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[a4paper,left=17.5mm,right=17.5mm,top=16mm,bottom=17mm,columnsep=6.5mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}
+\newfontfamily\urdufont[Script=Arabic,Path=./]{NotoNaskhArabic.ttf}
+\TeXXeTstate=1
+\newcommand{\ur}[1]{{\urdufont\beginR #1\endR}}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=3pt]{caption}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\sisetup{detect-all}
+\definecolor{secgray}{gray}{0.20}
+\titleformat{\section}{\large\bfseries\color{secgray}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{4pt plus 1pt}{2pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlist{nosep,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.05}
+\pagestyle{plain}
+\emergencystretch=1.5em
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\header}[2]{%
+\twocolumn[{%
+\begin{center}
+{\footnotesize\scshape The University of Lahore $\bullet$ Department of Intelligent Systems $\bullet$ AI-101 Introduction to Artificial Intelligence}\\[1pt]
+{\Large\bfseries Task #1: #2}\\[4pt]
+{\large Zaid Masood \quad$|$\quad Roll No. 70174206 \quad$|$\quad Section A}\\[3pt]
+{\footnotesize Repository: \texttt{github.com/zaidmasood457-sys/AI101-ML-Assignment-70174206} \quad$|$\quad Instructor: Dr. Muhammad Awais}
+\end{center}
+\vspace{-2pt}\hrule\vspace{8pt}
+}]}
+\begin{document}
+\newcommand{\TBD}[1][??]{\textcolor{red}{\textbf{[#1]}}}
+\header{C1}{English-to-Urdu Neural Machine Translation}
+
+\section{Introduction}
+Urdu is a low-resource, morphologically rich language written right-to-left, and its largest free parallel corpora are noisy.
+We cleaned OPUS-100 English--Urdu, trained a GRU encoder--decoder with Bahdanau attention on SentencePiece sub-words (greedy
+vs.\ beam search, $k=4$), and evaluated the pretrained MarianMT model \texttt{opus-mt-en-ur} on the same 2000 test pairs.
+\textbf{Main finding:} our model reached BLEU 6.34 / chrF 22.62 with beam search (5.59 / 22.28 greedy), far below MarianMT
+(25.67 / 46.35). MarianMT reproduces 11.15\,\% of the test references exactly, a strong sign of training-data overlap.
+
+\section{Problem Statement}
+Given an English sentence $x=(x_1,\dots,x_n)$, generate its Urdu translation $y=(y_1,\dots,y_m)$ by learning
+$p(y_t\mid y_{<t},x)$. This is supervised sequence-to-sequence learning (text $\rightarrow$ text). Success is measured by
+corpus sacreBLEU (13a tokenisation) and chrF on the 2000 official test pairs. Constraints: noisy data (subtitles, software strings,
+religious and web text), SVO$\rightarrow$SOV reordering, rich morphology, and one free Colab GPU.
+
+\section{Dataset Used}
+OPUS-100~[1] (Hugging Face \texttt{Helsinki-NLP/opus-100}, \texttt{en-ur}) is an English-centric corpus sampled from OPUS,
+with official training, 2000 validation and 2000 test pairs. \textbf{Cleaning} (training split only, after Unicode NFC and
+whitespace normalisation) removed, in order: (1) empty pairs, (2) exact duplicates, (3) length ratio $>3$, (4) sides $>30$
+tokens, (5) targets without Urdu script. Per-filter pair counts were not logged in the Colab run; \texttt{C1\_cleaning\_counts.ipynb} reproduces them. A \textbf{100{,}000-pair subset} was sampled with seed 42; validation and test
+were kept complete.
+
+\section{Dataset Statistics}
+Table~\ref{tab:stats} summarises the cleaned subset. Urdu sentences are longer (mean 16.00 vs.\ 13.84 words) because of case
+markers, postpositions and light verbs. At word level 4.73\,\% (EN) and 4.09\,\% (UR) of test tokens are unseen; after BPE the
+\texttt{<unk>} rate is 0.000\,\% and 0.008\,\%.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Dataset statistics (cleaned 100k training subset; whitespace tokens).}\label{tab:stats}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Property & English & Urdu \\
+\midrule
+Pairs: train subset / val.\ / test & \multicolumn{2}{r}{100{,}000 / 2000 / 2000} \\
+Mean / median / p95 length (words) & 13.84 / 13 / 26 & 16.00 / 15 / 28 \\
+Vocabulary (word types) & 40{,}910 & 23{,}963 \\
+Test OOV rate, word level & 4.73\,\% & 4.09\,\% \\
+SentencePiece BPE vocabulary & 8000 & 8000 \\
+Mean sub-words per sentence & 17.42 & 17.65 \\
+Test \texttt{<unk>} rate after BPE & 0.000\,\% & 0.008\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Ten test examples (seed 42 sample; long sentences cut after 8--9 words, marked ``…'').}\label{tab:ex}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rp{4.1cm}p{4.1cm}p{4.1cm}p{4.1cm}@{}}
+\toprule
+\# & Source (English) & Reference (Urdu) & Model 1, beam $k$=4 & Model 2, MarianMT \\
+\midrule
+1309 & Or did We bring them a Book aforetime to … & \ur{کیا ہم نے اِس سے پہلے کوئی کتاب …} & \ur{کیا ہم نے ان کو ایک ایسی کتاب …} & \ur{کیا ہم نے انہیں اس سے پہلے کوئی …} \\
+228 & So We have taught thee the inspired (Message), "Follow … & \ur{پھر ہم نے تمہاری طرف یہ وحی بھیجی …} & \ur{پھر ہم نے آپ کو وحی بھیجی کہ …} & \ur{پھر ہم نے تمہیں وحی بھیجی کہ دین …} \\
+51 & Such were the 'Ad People: they rejected the Signs … & \ur{اور یہ عاد تھے کہ اپنے رب کی …} & \ur{یہ وہ لوگ ہیں جنہوں نے اپنے رب …} & \ur{اور یہ ہے قومِ عاد جس نے جان …} \\
+1518 & The diplomat had every reason to believe that the … & \ur{سفارت کار کے پاس اس بات کا یقین …} & \ur{اس بات پر کہ ان لوگوں نے جو …} & \ur{اِس لئے اُنہیں یقین تھا کہ مسلح آدمیوں …} \\
+563 & So fear Allah, and obey me. & \ur{تو خدا سے ڈرو اور میرا کہا مانو} & \ur{پس اللہ سے ڈرو اور میری اطاعت کرو} & \ur{تو اللہ سے ڈرو اور میرا حکم مانو،} \\
+501 & - what could he gain? - Listen to me … & \ur{؂ اسے کیا مل سکتا ہے ؂ میری …} & \ur{- جی ہاں، مجھے حکم دیا گیا ہے.} & \ur{؂ اسے کیا مل سکتا ہے؟ ؂ میری …} \\
+457 & paper size & paper size & \ur{سپرمین۔} & \ur{کاغذ کا سائز} \\
+285 & And the people of Paradise said to the people … & \ur{اور اہل جنت اہل دوزخ کو پکاریں گے …} & \ur{پھر ان کی قوم سے کہا کہ ہم …} & \ur{اور اہل جنت اہل دوزخ کو پکاریں گے …} \\
+1508 & And if thou ask them who created them, they … & \ur{اور اگر تم اِن سے پوچھو کہ اِنہیں …} & \ur{اور اگر آپ ان سے دریافت کریں گے …} & \ur{اور اگر آپ ان سے سوال کریں گے …} \\
+209 & “And you will not be compensated except for your … & \ur{اور تمہیں (کوئی) بدلہ نہیں دیا جائے گا …} & \ur{اور تم سے کچھ بدلہ نہیں کرتے مگر …} & \ur{تمہیں اسی کا بدلہ دیا جائے گا جو …} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised sequence-to-sequence learning with teacher forcing. \textbf{Tokenisation:} separate SentencePiece BPE models with
+8000 sub-words per language~[3], trained on the training subset only. A capped word vocabulary would map Urdu's long tail of
+word forms to \texttt{<unk>}; BPE splits rare words into known pieces and keeps the softmax small. \textbf{Model 1:} a bidirectional GRU encoder
+($2\times256$), a GRU decoder (512) and additive (Bahdanau) attention~[2] (dimension 256, padding mask), with embeddings 256,
+dropout 0.3 and an output layer over [state; context; embedding] (17{,}627{,}968 parameters). \textbf{Model 2:} the pretrained
+Marian transformer \texttt{Helsinki-NLP/opus-mt-en-ur}~[4], used without fine-tuning, with beam search ($k=4$).
+Model 1 decodes greedily or with length-normalised beam search ($k=4$).
+
+\subsection{Data Split Approach}
+Official splits: cleaned 100k training subset, 2000 validation pairs (early stopping), 2000 test pairs used once. Tokenisers
+are fitted on training data only; seed 42 (Python, NumPy, PyTorch), deterministic cuDNN.
+
+\subsection{Parameter Settings}
+Model 1 was trained with Adam (lr $10^{-3}$), batch size 128, gradient clipping 1.0 and dropout 0.3. Early stopping
+monitored validation loss with patience 3 (at most 20 epochs). Training stopped after 6 epochs, and the best checkpoint
+(epoch 3) was restored (Fig.~\ref{fig:loss}). Hardware: Google Colab, NVIDIA Tesla T4, Python 3.13.16, PyTorch 2.14.1.
+Training took about 17\,min, measured from the saved file timestamps (tokeniser files to loss plot); the best
+checkpoint was written after about 9\,min.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\columnwidth]{../../C1_outputs/figures/c1_loss_curves.png}
+\caption{Model 1 training (dashed) and validation (solid) cross-entropy per sub-word (Colab run).}\label{fig:loss}
+\end{figure}
+
+\section{Results and Analysis}
+\subsection{Results}
+The results below (Tables~\ref{tab:ex}--\ref{tab:res}, Figs.~\ref{fig:len}--\ref{fig:att}) are recomputed from the saved Colab test
+outputs with the notebook's own code, in the notebook \texttt{C1\_part2\_from\_saved\_outputs.ipynb}.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Test results on 2000 pairs (sacreBLEU 2.6.0, 13a; chrF $n_c$=6). BP = brevity penalty; Exact = output identical to the reference.}\label{tab:res}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System & BLEU & chrF & BP & Words & Exact \\
+\midrule
+M1 greedy & 5.59 & 22.28 & 0.763 & 17.00 & 0.30\,\% \\
+M1 beam $k$=4 & 6.34 & 22.62 & 0.715 & 15.90 & 0.70\,\% \\
+M2 MarianMT & \textbf{25.67} & \textbf{46.35} & 1.000 & 23.15 & 11.15\,\% \\
+\midrule
+Reference & -- & -- & -- & 21.61 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../../C1_outputs/figures/rep_c1_bleu_by_length.pdf}
+\caption{BLEU by English source length (number of test sentences per bucket).}\label{fig:len}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{../../C1_outputs/figures/rep_c1_attention.pdf}
+\caption{Bahdanau attention of Model 1 (greedy) for test sentences \#3 and \#9 (rows: generated Urdu sub-words; columns: English sub-words).}\label{fig:att}
+\end{figure}
+
+
+
+\subsection{Analysis}
+\textbf{Gap and contamination.} MarianMT leads by 19.33 BLEU and 23.73 chrF. It is a transformer trained on far more OPUS
+en--ur text, while our GRU overfits (validation loss lowest at epoch 3). The gap is inflated by overlap: OPUS-100 comes from the
+same OPUS sources, and MarianMT reproduces 11.15\,\% of test references \emph{exactly} (12.70\,\% with sentence chrF $\geq90$)
+vs.\ 0.70\,\% for our model, scoring higher on religious-looking sources (BLEU 27.63, 488 sentences) than on the rest (23.93).
+Its score is an optimistic upper bound.
+
+\textbf{Dominant errors.} Not \texttt{<unk>} (0\,\% of outputs) and rarely untranslated Latin words (3.65--6.35\,\%; 10.30\,\%
+of references contain some). The dominant errors are \emph{hallucination} and \emph{omission}: 22.15\,\% (greedy) / 23.65\,\%
+(beam) of Model 1's outputs share no word with the reference and 10.20 / 13.10\,\% are under half its length. The model drifts
+into OPUS's frequent religious register (``The diplomat had every reason\ldots'' becomes a sentence about messengers; ``WHEN THE
+SKY is split asunder'' becomes ``when the pregnant camels''). Repetition is common (repeated 3-gram in 19.20 / 18.00\,\% vs.\
+8.15\,\% for MarianMT). Word order is mostly correct SOV when the content is right.
+
+\textbf{Length and beam search.} Model 1 is best on 11--20-word sentences (8.05 greedy / 9.33 beam) and worst on 21+ (4.41 /
+5.06), where errors compound; MarianMT stays flat (24.77--27.93). Beam search helps in every bucket (+0.75 BLEU overall, most
+for 6--10 words: 5.89 $\rightarrow$ 7.33) but shortens outputs (BP 0.763 $\rightarrow$ 0.715).
+
+\section{Conclusion}
+Our GRU attention model learns Urdu word order but hallucinates content (BLEU 6.34 vs.\ 25.67 for MarianMT, whose score is
+partly test-set overlap). Next: a transformer, more data, and a clean non-OPUS test set.
+
+\section*{AI Use Disclosure}
+I used Claude (Anthropic, Claude Opus 5.5) for writing the notebook code (cleaning, tokenisation, the GRU attention model,
+decoding, MarianMT evaluation, scoring, the recovery notebook and plots) and for drafting the text of every report section. The following parts were generated or
+substantially assisted by AI: all notebook cells and all report sections. I verified this content by running the notebook on
+Google Colab and checking every number in this report against the notebook outputs and the saved result files. All
+experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this
+work.
+
+{\scriptsize
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.7em,itemsep=0pt]
+\item B. Zhang, P. Williams, I. Titov, R. Sennrich, ``Improving massively multilingual NMT and zero-shot translation,'' \emph{ACL}, 2020.
+\item D. Bahdanau, K. Cho, Y. Bengio, ``Neural machine translation by jointly learning to align and translate,'' \emph{ICLR}, 2015.
+\item T. Kudo, J. Richardson, ``SentencePiece,'' \emph{EMNLP (Demo)}, 2018.
+\item J. Tiedemann, S. Thottingal, ``OPUS-MT --- building open translation services for the world,'' \emph{EAMT}, 2020.
+\item M. Post, ``A call for clarity in reporting BLEU scores,'' \emph{WMT}, 2018.
+\end{enumerate}}
+\end{document}
