@@ -1,0 +1,303 @@
+{
+ "seed": 42,
+ "n_raw": 129971,
+ "n_dup": 9983,
+ "n_desc_dup": 10016,
+ "n_clean": 119988,
+ "missing_pct": {
+  "country": 0.05,
+  "description": 0.0,
+  "designation": 28.79,
+  "points": 0.0,
+  "price": 7.0,
+  "province": 0.05,
+  "region_1": 16.3,
+  "region_2": 61.02,
+  "taster_name": 20.77,
+  "taster_twitter_handle": 24.54,
+  "title": 0.0,
+  "variety": 0.0,
+  "winery": 0.0
+ },
+ "points_mean": 88.442,
+ "points_sd": 3.093,
+ "r_points_logprice": 0.618,
+ "r_points_price": 0.417,
+ "r_points_words": 0.522,
+ "price_skew": 17.96,
+ "logprice_skew": 0.6,
+ "desc_words_mean": 40.4,
+ "desc_words_median": 40.0,
+ "top_countries": {
+  "US": 50457,
+  "France": 20353,
+  "Italy": 17940,
+  "Spain": 6116,
+  "Portugal": 5256,
+  "Chile": 4184,
+  "Argentina": 3544,
+  "Austria": 3034,
+  "Australia": 2197,
+  "Germany": 1992
+ },
+ "top_varieties": {
+  "Pinot Noir": 12278,
+  "Chardonnay": 10868,
+  "Cabernet Sauvignon": 8840,
+  "Red Blend": 8243,
+  "Bordeaux-style Red Blend": 6471,
+  "Riesling": 4773,
+  "Sauvignon Blanc": 4575,
+  "Syrah": 3828,
+  "Ros\u00e9": 3220,
+  "Merlot": 2896
+ },
+ "n_distinct": {
+  "country": 43,
+  "province": 425,
+  "variety": 707,
+  "winery": 16757,
+  "taster_name": 19
+ },
+ "split": {
+  "train": 95990,
+  "val": 11999,
+  "test": 11999
+ },
+ "n_features": {
+  "metadata": 407,
+  "text": 30000,
+  "combined": 30407
+ },
+ "tuning": {
+  "Ridge|metadata": {
+   "params": {
+    "alpha": 3
+   },
+   "val_rmse": 2.0588
+  },
+  "Linear SVR|metadata": {
+   "params": {
+    "C": 0.1
+   },
+   "val_rmse": 2.0588
+  },
+  "LightGBM|metadata": {
+   "params": {
+    "num_leaves": 63,
+    "n_estimators": 555
+   },
+   "val_rmse": 1.9367
+  },
+  "Ridge|text": {
+   "params": {
+    "alpha": 1
+   },
+   "val_rmse": 1.6363
+  },
+  "Linear SVR|text": {
+   "params": {
+    "C": 0.3
+   },
+   "val_rmse": 1.6339
+  },
+  "LightGBM|text": {
+   "params": {
+    "num_leaves": 255,
+    "n_estimators": 293
+   },
+   "val_rmse": 1.6351
+  },
+  "Ridge|combined": {
+   "params": {
+    "alpha": 3
+   },
+   "val_rmse": 1.4393
+  },
+  "Linear SVR|combined": {
+   "params": {
+    "C": 0.3
+   },
+   "val_rmse": 1.4394
+  },
+  "LightGBM|combined": {
+   "params": {
+    "num_leaves": 255,
+    "n_estimators": 310
+   },
+   "val_rmse": 1.4264
+  }
+ },
+ "test": {
+  "Mean baseline|-": {
+   "MAE": 2.529,
+   "RMSE": 3.0923,
+   "R2": -0.0
+  },
+  "Ridge|metadata": {
+   "MAE": 1.6334,
+   "RMSE": 2.0707,
+   "R2": 0.5516
+  },
+  "Linear SVR|metadata": {
+   "MAE": 1.6334,
+   "RMSE": 2.0706,
+   "R2": 0.5516
+  },
+  "LightGBM|metadata": {
+   "MAE": 1.5235,
+   "RMSE": 1.9483,
+   "R2": 0.603
+  },
+  "Ridge|text": {
+   "MAE": 1.2988,
+   "RMSE": 1.6467,
+   "R2": 0.7164
+  },
+  "Linear SVR|text": {
+   "MAE": 1.2968,
+   "RMSE": 1.6453,
+   "R2": 0.7169
+  },
+  "LightGBM|text": {
+   "MAE": 1.2847,
+   "RMSE": 1.6389,
+   "R2": 0.7191
+  },
+  "Ridge|combined": {
+   "MAE": 1.1209,
+   "RMSE": 1.4326,
+   "R2": 0.7854
+  },
+  "Linear SVR|combined": {
+   "MAE": 1.1222,
+   "RMSE": 1.4324,
+   "R2": 0.7854
+  },
+  "LightGBM|combined": {
+   "MAE": 1.1132,
+   "RMSE": 1.4241,
+   "R2": 0.7879
+  }
+ },
+ "best": [
+  "LightGBM",
+  "combined"
+ ],
+ "band": {
+  "80-84": {
+   "n": 1216,
+   "MAE": 1.38,
+   "mean_true": 83.14,
+   "mean_pred": 84.253,
+   "mean_residual": -1.114,
+   "MAE Ridge": 1.481,
+   "MAE Linear SVR": 1.459,
+   "MAE LightGBM": 1.38,
+   "MAE mean baseline": 5.295
+  },
+  "85-89": {
+   "n": 6248,
+   "MAE": 1.002,
+   "mean_true": 87.151,
+   "mean_pred": 87.402,
+   "mean_residual": -0.251,
+   "MAE Ridge": 0.98,
+   "MAE Linear SVR": 0.989,
+   "MAE LightGBM": 1.002,
+   "MAE mean baseline": 1.496
+  },
+  "90-94": {
+   "n": 4299,
+   "MAE": 1.156,
+   "mean_true": 91.424,
+   "mean_pred": 90.777,
+   "mean_residual": 0.648,
+   "MAE Ridge": 1.18,
+   "MAE Linear SVR": 1.181,
+   "MAE LightGBM": 1.156,
+   "MAE mean baseline": 2.989
+  },
+  "95-100": {
+   "n": 236,
+   "MAE": 1.898,
+   "mean_true": 95.661,
+   "mean_pred": 93.837,
+   "mean_residual": 1.824,
+   "MAE Ridge": 1.915,
+   "MAE Linear SVR": 1.849,
+   "MAE LightGBM": 1.898,
+   "MAE mean baseline": 7.226
+  }
+ },
+ "mae_extremes": 1.747,
+ "mae_middle": 1.083,
+ "n_extremes": 538,
+ "sd_true": 3.092,
+ "sd_pred": 2.727,
+ "slope_pred_on_true": 0.783,
+ "words_up": {
+  "beautiful": 6.510000228881836,
+  "gorgeous": 6.361999988555908,
+  "delicious": 6.126999855041504,
+  "complex": 5.895999908447266,
+  "impressive": 5.38100004196167,
+  "superb": 5.105999946594238,
+  "beautifully": 5.002999782562256,
+  "barrel sample": 4.683000087738037,
+  "opulent": 4.6519999504089355,
+  "rich": 4.635000228881836
+ },
+ "words_down": {
+  "lacks": -5.89900016784668,
+  "sour": -5.195000171661377,
+  "thin": -4.78000020980835,
+  "vegetal": -4.656000137329102,
+  "odd": -4.629000186920166,
+  "simple": -4.500999927520752,
+  "strange": -4.4029998779296875,
+  "bitter": -4.165999889373779,
+  "flat": -3.996999979019165,
+  "dull": -3.740000009536743
+ },
+ "coef_log_price": 0.889,
+ "coef_desc_words": 0.91,
+ "no_dedup": {
+  "n_test_leaked": 1573,
+  "pct_test_leaked": 12.1,
+  "Ridge": {
+   "all": {
+    "MAE": 1.1158,
+    "RMSE": 1.427,
+    "R2": 0.7846
+   },
+   "leaked": {
+    "MAE": 0.9654,
+    "RMSE": 1.2206,
+    "R2": 0.7251
+   },
+   "clean": {
+    "MAE": 1.1366,
+    "RMSE": 1.4532,
+    "R2": 0.7891
+   }
+  },
+  "LightGBM": {
+   "all": {
+    "MAE": 1.0465,
+    "RMSE": 1.3589,
+    "R2": 0.8047
+   },
+   "leaked": {
+    "MAE": 0.5901,
+    "RMSE": 0.7506,
+    "R2": 0.896
+   },
+   "clean": {
+    "MAE": 1.1094,
+    "RMSE": 1.4224,
+    "R2": 0.7979
+   }
+  }
+ }
+}
