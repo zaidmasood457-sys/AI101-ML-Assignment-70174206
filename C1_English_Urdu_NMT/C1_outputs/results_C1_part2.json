@@ -1,0 +1,245 @@
+{
+ "seed": 42,
+ "source": "recomputed from saved Colab outputs",
+ "test": [
+  {
+   "system": "Model 1 greedy",
+   "BLEU": 5.59,
+   "chrF": 22.28,
+   "1-gram prec": 35.0,
+   "4-gram prec": 1.8,
+   "brevity penalty": 0.763,
+   "hyp/ref length": 0.787,
+   "avg words": 17.0,
+   "exact match (%)": 0.3
+  },
+  {
+   "system": "Model 1 beam k=4",
+   "BLEU": 6.34,
+   "chrF": 22.62,
+   "1-gram prec": 36.6,
+   "4-gram prec": 2.5,
+   "brevity penalty": 0.715,
+   "hyp/ref length": 0.748,
+   "avg words": 15.9,
+   "exact match (%)": 0.7
+  },
+  {
+   "system": "Model 2 MarianMT",
+   "BLEU": 25.67,
+   "chrF": 46.35,
+   "1-gram prec": 49.6,
+   "4-gram prec": 15.9,
+   "brevity penalty": 1.0,
+   "hyp/ref length": 1.088,
+   "avg words": 23.15,
+   "exact match (%)": 11.15
+  }
+ ],
+ "signatures": {
+  "bleu": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrf": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0"
+ },
+ "bleu_by_length": [
+  {
+   "bucket": "1-5",
+   "n": 446,
+   "Model 1 greedy": 5.57,
+   "Model 1 beam k=4": 5.75,
+   "Model 2 MarianMT": 27.93
+  },
+  {
+   "bucket": "6-10",
+   "n": 457,
+   "Model 1 greedy": 5.89,
+   "Model 1 beam k=4": 7.33,
+   "Model 2 MarianMT": 25.0
+  },
+  {
+   "bucket": "11-20",
+   "n": 469,
+   "Model 1 greedy": 8.05,
+   "Model 1 beam k=4": 9.33,
+   "Model 2 MarianMT": 24.77
+  },
+  {
+   "bucket": "21+",
+   "n": 628,
+   "Model 1 greedy": 4.41,
+   "Model 1 beam k=4": 5.06,
+   "Model 2 MarianMT": 25.95
+  }
+ ],
+ "stats": {
+  "en": {
+   "mean_len": 13.84,
+   "median_len": 13.0,
+   "p95_len": 26.0,
+   "vocab": 40910,
+   "test_oov_pct": 4.73,
+   "subwords_per_sent": 17.42,
+   "test_unk_pct_bpe": 0.0
+  },
+  "ur": {
+   "mean_len": 16.0,
+   "median_len": 15.0,
+   "p95_len": 28.0,
+   "vocab": 23963,
+   "test_oov_pct": 4.09,
+   "subwords_per_sent": 17.65,
+   "test_unk_pct_bpe": 0.008
+  }
+ },
+ "model1_params": 17627968,
+ "attention_examples": [
+  {
+   "i": 3,
+   "src": "Family lives in Kuwait. We've been listening in on their calls.",
+   "hyp": "ہم پر بیٹھ کر کے وقت اپنی طرف سے نشان جا رہا تھا اور ان کے نشان پر نشان لگ گیا",
+   "ref": "فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے"
+  },
+  {
+   "i": 9,
+   "src": "WHEN THE SKY is split asunder,",
+   "hyp": "جب حاملہ اونٹنیاں",
+   "ref": "جب آسمان شگافتہ ہوجائے گا"
+  }
+ ],
+ "examples": [
+  {
+   "#": 1309,
+   "source (EN)": "Or did We bring them a Book aforetime to which they hold?",
+   "reference (UR)": "کیا ہم نے اِس سے پہلے کوئی کتاب اِن کو دی تھی جس کی سند (اپنی اِس ملائکہ پرستی کے لیے) یہ اپنے پاس رکھتے ہوں؟",
+   "Model 1 (beam k=4)": "کیا ہم نے ان کو ایک ایسی کتاب بھیجی ہے جس کا وہ مذاق اڑایا کرتے تھے",
+   "Model 2 (MarianMT)": "کیا ہم نے انہیں اس سے پہلے کوئی کتاب دی ہے کہ یہ اس پر قائم ہیں"
+  },
+  {
+   "#": 228,
+   "source (EN)": "So We have taught thee the inspired (Message), \"Follow the ways of Abraham the True in Faith, and he joined not gods with Allah.\"",
+   "reference (UR)": "پھر ہم نے تمہاری طرف یہ وحی بھیجی کہ یک سو ہو کر ابراہیمؑ کے طریقے پر چلو اور وہ مشرکوں میں سے نہ تھا",
+   "Model 1 (beam k=4)": "پھر ہم نے آپ کو وحی بھیجی کہ آپ ملت کرنے والوں میں سے اس کی پیروی کریں اور مشرکوں میں سے نہ تھے",
+   "Model 2 (MarianMT)": "پھر ہم نے تمہیں وحی بھیجی کہ دین ابراہیم کی پیروی کرو جو ہر باطل سے الگ تھا اور مشرک نہ تھا،"
+  },
+  {
+   "#": 51,
+   "source (EN)": "Such were the 'Ad People: they rejected the Signs of their Lord and Cherisher; disobeyed His messengers; And followed the command of every powerful, obstinate transgressor.",
+   "reference (UR)": "اور یہ عاد تھے کہ اپنے رب کی باتوں سے منکر ہوئے اوراس کے رسولوں کو نہ مانا اور ہر ایک جبار سرکش کا حکم مانتے تھے",
+   "Model 1 (beam k=4)": "یہ وہ لوگ ہیں جنہوں نے اپنے رب کی آیتوں کی تکذیب کی اور اس کی نافرمانی کی اور اس کے رسولوں کی نافرمانی کی اور ہر شیطان کا اتباع کرو",
+   "Model 2 (MarianMT)": "اور یہ ہے قومِ عاد جس نے جان بوجھ کر اپنے پروردگار کی آیتوں (نشانیوں) کا انکار کیا اور اس کے رسولوں کی نافرمانی کی اور ہر سرکش اور دشمن (حق) کی اطاعت کی۔"
+  },
+  {
+   "#": 1518,
+   "source (EN)": "The diplomat had every reason to believe that the armed men meant him bodily harm.",
+   "reference (UR)": "سفارت کار کے پاس اس بات کا یقین کرنے کی ہر وجہ موجود تھی کہ مسلح افراد کا مقصد اس کے جسم کو نقصان پہنچانا تھا.",
+   "Model 1 (beam k=4)": "اس بات پر کہ ان لوگوں نے جو اس سے پہلے (رسول کی) تصدیق کی تھی کہ اس نے مجھے جھٹلایا اور اسے نقصان پہنچایا",
+   "Model 2 (MarianMT)": "اِس لئے اُنہیں یقین تھا کہ مسلح آدمیوں کا مقصد اُنہیں جسمانی نقصان پہنچانا ہے ۔"
+  },
+  {
+   "#": 563,
+   "source (EN)": "So fear Allah, and obey me.",
+   "reference (UR)": "تو خدا سے ڈرو اور میرا کہا مانو",
+   "Model 1 (beam k=4)": "پس اللہ سے ڈرو اور میری اطاعت کرو",
+   "Model 2 (MarianMT)": "تو اللہ سے ڈرو اور میرا حکم مانو،"
+  },
+  {
+   "#": 501,
+   "source (EN)": "- what could he gain? - Listen to me carefully.",
+   "reference (UR)": "؂ اسے کیا مل سکتا ہے ؂ میری بات غور سے سنو",
+   "Model 1 (beam k=4)": "- جی ہاں، مجھے حکم دیا گیا ہے.",
+   "Model 2 (MarianMT)": "؂ اسے کیا مل سکتا ہے؟ ؂ میری بات غور سے سنو."
+  },
+  {
+   "#": 457,
+   "source (EN)": "paper size",
+   "reference (UR)": "paper size",
+   "Model 1 (beam k=4)": "سپرمین۔",
+   "Model 2 (MarianMT)": "کاغذ کا سائز"
+  },
+  {
+   "#": 285,
+   "source (EN)": "And the people of Paradise said to the people of hell, “We have surely received what our Lord had truly promised us – so have you also received what your Lord had truly promised?” They said, “Yes”; and an announcer between them proclaimed, “The curse of Allah is upon the unjust.” –",
+   "reference (UR)": "اور اہل جنت اہل دوزخ کو پکاریں گے کہ ہم سے جو ہمارے رب نے وعده فرمایا تھا ہم نے تو اس کو واقعہ کے مطابق پایا، سو تم سے جو تمہارے رب نے وعده کیا تھا تم نے بھی اس کو واقعہ کے مطابق پایا وه کہیں گے ہاں، پھر ایک پکارنے واﻻ دونوں کے درمیان میں پکارے گا کہ اللہ کی مار ہو ان ﻇالموں پر",
+   "Model 1 (beam k=4)": "پھر ان کی قوم سے کہا کہ ہم نے اپنے رب سے وعدہ کیا ہے اور ان کے درمیان فیصلہ کردیا ہے اور بے شک الله ظالموں پر ظلم ہے",
+   "Model 2 (MarianMT)": "اور اہل جنت اہل دوزخ کو پکاریں گے کہ ہم سے جو ہمارے رب نے وعده فرمایا تھا ہم نے تو اس کو واقعہ کے مطابق پایا، سو تم سے جو تمہارے رب نے وعده کیا تھا تم نے بھی اس کو واقعہ کے مطابق پایا وه کہیں گے ہاں، پھر ایک پکارنے والا دونوں کے درمیان میں پکارے گا کہ اللہ کی مار ہو ان ظالموں پر"
+  },
+  {
+   "#": 1508,
+   "source (EN)": "And if thou ask them who created them, they will surely say: Allah. How then are they turned away?",
+   "reference (UR)": "اور اگر تم اِن سے پوچھو کہ اِنہیں کس نے پیدا کیا ہے تو یہ خود کہیں گے کہ اللہ نے پھر کہاں سے یہ دھوکا کھا رہے ہیں",
+   "Model 1 (beam k=4)": "اور اگر آپ ان سے دریافت کریں گے تو کہہ دیں گے اللہ تعالیٰ کہیں گے کہ اللہ دیکھ لیں تو کہاں بھٹکتے پھرتے ہیں؟",
+   "Model 2 (MarianMT)": "اور اگر آپ ان سے سوال کریں گے کہ خود ان کا خالق کون ہے تو کہیں گے کہ اللہ .... تو پھر یہ کدھر بہکے جارہے ہیں"
+  },
+  {
+   "#": 209,
+   "source (EN)": "“And you will not be compensated except for your deeds.”",
+   "reference (UR)": "اور تمہیں (کوئی) بدلہ نہیں دیا جائے گا مگر صرف اسی کا جو تم کیا کرتے تھے،",
+   "Model 1 (beam k=4)": "اور تم سے کچھ بدلہ نہیں کرتے مگر اپنے اعمال کے صلے میں",
+   "Model 2 (MarianMT)": "تمہیں اسی کا بدلہ دیا جائے گا جو تم کرتے تھے"
+  }
+ ],
+ "error_indicators_pct": {
+  "Model 1 greedy": {
+   "unk symbol": 0.0,
+   "latin (untranslated)": 3.65,
+   "word x3 in a row": 1.65,
+   "repeated 3-gram": 19.2,
+   "len > 2x reference": 5.25,
+   "no word overlap": 22.15,
+   "len < 0.5x reference": 10.2,
+   "empty": 0.0
+  },
+  "Model 1 beam k=4": {
+   "unk symbol": 0.0,
+   "latin (untranslated)": 6.35,
+   "word x3 in a row": 1.3,
+   "repeated 3-gram": 18.0,
+   "len > 2x reference": 3.85,
+   "no word overlap": 23.65,
+   "len < 0.5x reference": 13.1,
+   "empty": 0.0
+  },
+  "Model 2 MarianMT": {
+   "unk symbol": 0.0,
+   "latin (untranslated)": 0.8,
+   "word x3 in a row": 0.25,
+   "repeated 3-gram": 8.15,
+   "len > 2x reference": 3.75,
+   "no word overlap": 11.9,
+   "len < 0.5x reference": 1.3,
+   "empty": 0.0
+  }
+ },
+ "ref_latin_pct": 10.3,
+ "contamination_probe": {
+  "chrF>=90 (%)": {
+   "Model 1 greedy": 0.6,
+   "Model 1 beam k=4": 0.85,
+   "Model 2 MarianMT": 12.7
+  },
+  "chrF>=70 (%)": {
+   "Model 1 greedy": 1.75,
+   "Model 1 beam k=4": 1.8,
+   "Model 2 MarianMT": 16.3
+  },
+  "median sentence chrF": {
+   "Model 1 greedy": 19.3,
+   "Model 1 beam k=4": 19.5,
+   "Model 2 MarianMT": 39.7
+  }
+ },
+ "bleu_by_domain": {
+  "Model 1 greedy": {
+   "religious": 5.15,
+   "other": 5.76
+  },
+  "Model 1 beam k=4": {
+   "religious": 6.03,
+   "other": 6.45
+  },
+  "Model 2 MarianMT": {
+   "religious": 27.63,
+   "other": 23.93
+  }
+ },
+ "n_religious": 488
+}

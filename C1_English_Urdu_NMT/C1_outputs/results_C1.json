@@ -1,0 +1,11 @@
+{
+ "seed": 42,
+ "hardware": {
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130"
+ },
+ "total_runtime_min": 0.5
+}
