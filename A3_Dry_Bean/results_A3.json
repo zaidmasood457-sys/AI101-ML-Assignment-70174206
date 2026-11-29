@@ -1,0 +1,668 @@
+{
+ "seed": 42,
+ "n_raw": 13611,
+ "n_duplicates": 68,
+ "n_clean": 13543,
+ "n_features": 16,
+ "class_counts": {
+  "Dermason": 3546,
+  "Sira": 2636,
+  "Seker": 2027,
+  "Horoz": 1860,
+  "Cali": 1630,
+  "Barbunya": 1322,
+  "Bombay": 522
+ },
+ "imbalance_ratio": 6.79,
+ "top5_features": [
+  "Area",
+  "ConvexArea",
+  "EquivDiameter",
+  "Perimeter",
+  "MinorAxisLength"
+ ],
+ "anova_F_top5": {
+  "Area": 20803.1,
+  "ConvexArea": 20792.6,
+  "EquivDiameter": 17921.9,
+  "Perimeter": 17270.9,
+  "MinorAxisLength": 15742.5
+ },
+ "n_pairs_r_gt_0.95": 15,
+ "pca_evr_cum": {
+  "1": 0.5559,
+  "2": 0.82,
+  "3": 0.8991,
+  "4": 0.9504,
+  "5": 0.9774,
+  "6": 0.989,
+  "7": 0.9961,
+  "8": 0.9993,
+  "9": 0.9998,
+  "10": 0.9999,
+  "11": 1.0,
+  "12": 1.0,
+  "13": 1.0,
+  "14": 1.0,
+  "15": 1.0,
+  "16": 1.0
+ },
+ "split": {
+  "train": 9479,
+  "val": 2032,
+  "test": 2032
+ },
+ "best_params": {
+  "Logistic Regression": {
+   "C": 100,
+   "class_weight": null
+  },
+  "SVM-RBF": {
+   "C": 100,
+   "class_weight": "balanced",
+   "gamma": 0.01
+  },
+  "k-NN": {
+   "n_neighbors": 31,
+   "weights": "distance"
+  },
+  "Random Forest": {
+   "class_weight": "balanced",
+   "max_depth": null,
+   "max_features": 0.5,
+   "min_samples_leaf": 3
+  },
+  "Gradient Boosting (HGB)": {
+   "class_weight": "balanced",
+   "l2_regularization": 1.0,
+   "learning_rate": 0.05,
+   "max_leaf_nodes": 15
+  },
+  "MLP": {
+   "alpha": 0.001,
+   "hidden_layer_sizes": [
+    128,
+    64
+   ],
+   "learning_rate_init": 0.001
+  }
+ },
+ "val": {
+  "Logistic Regression": {
+   "macro_f1": 0.9335,
+   "acc": 0.9247
+  },
+  "SVM-RBF": {
+   "macro_f1": 0.9399,
+   "acc": 0.9296
+  },
+  "k-NN": {
+   "macro_f1": 0.9311,
+   "acc": 0.9208
+  },
+  "Random Forest": {
+   "macro_f1": 0.9319,
+   "acc": 0.9208
+  },
+  "Gradient Boosting (HGB)": {
+   "macro_f1": 0.9312,
+   "acc": 0.9203
+  },
+  "MLP": {
+   "macro_f1": 0.9359,
+   "acc": 0.9242
+  }
+ },
+ "best_model": "SVM-RBF",
+ "class_weight": [
+  {
+   "model": "Logistic Regression",
+   "class_weight": "None",
+   "val_macro_f1": 0.9335,
+   "val_acc": 0.9247,
+   "test_macro_f1": 0.9306,
+   "test_acc": 0.9188,
+   "test_recall_min_class": 0.8788,
+   "test_recall_Sira": 0.8788,
+   "test_recall_Barbunya": 0.899
+  },
+  {
+   "model": "Logistic Regression",
+   "class_weight": "balanced",
+   "val_macro_f1": 0.9297,
+   "val_acc": 0.9203,
+   "test_macro_f1": 0.9266,
+   "test_acc": 0.9134,
+   "test_recall_min_class": 0.8703,
+   "test_recall_Sira": 0.8914,
+   "test_recall_Barbunya": 0.904
+  },
+  {
+   "model": "SVM-RBF",
+   "class_weight": "None",
+   "val_macro_f1": 0.9385,
+   "val_acc": 0.9272,
+   "test_macro_f1": 0.9318,
+   "test_acc": 0.9213,
+   "test_recall_min_class": 0.8712,
+   "test_recall_Sira": 0.8712,
+   "test_recall_Barbunya": 0.899
+  },
+  {
+   "model": "SVM-RBF",
+   "class_weight": "balanced",
+   "val_macro_f1": 0.9399,
+   "val_acc": 0.9296,
+   "test_macro_f1": 0.9329,
+   "test_acc": 0.9213,
+   "test_recall_min_class": 0.8914,
+   "test_recall_Sira": 0.8914,
+   "test_recall_Barbunya": 0.9242
+  },
+  {
+   "model": "Random Forest",
+   "class_weight": "None",
+   "val_macro_f1": 0.931,
+   "val_acc": 0.9198,
+   "test_macro_f1": 0.9315,
+   "test_acc": 0.9198,
+   "test_recall_min_class": 0.8535,
+   "test_recall_Sira": 0.8535,
+   "test_recall_Barbunya": 0.8939
+  },
+  {
+   "model": "Random Forest",
+   "class_weight": "balanced",
+   "val_macro_f1": 0.9319,
+   "val_acc": 0.9208,
+   "test_macro_f1": 0.9305,
+   "test_acc": 0.9168,
+   "test_recall_min_class": 0.8561,
+   "test_recall_Sira": 0.8561,
+   "test_recall_Barbunya": 0.9141
+  },
+  {
+   "model": "Gradient Boosting (HGB)",
+   "class_weight": "None",
+   "val_macro_f1": 0.9307,
+   "val_acc": 0.9193,
+   "test_macro_f1": 0.9288,
+   "test_acc": 0.9168,
+   "test_recall_min_class": 0.8561,
+   "test_recall_Sira": 0.8561,
+   "test_recall_Barbunya": 0.904
+  },
+  {
+   "model": "Gradient Boosting (HGB)",
+   "class_weight": "balanced",
+   "val_macro_f1": 0.9312,
+   "val_acc": 0.9203,
+   "test_macro_f1": 0.9295,
+   "test_acc": 0.9173,
+   "test_recall_min_class": 0.851,
+   "test_recall_Sira": 0.851,
+   "test_recall_Barbunya": 0.904
+  }
+ ],
+ "class_weight_delta": {
+  "Gradient Boosting (HGB)": {
+   "\u0394 macro-F1 (bal \u2212 None)": 0.0007,
+   "\u0394 accuracy (bal \u2212 None)": 0.0005
+  },
+  "Logistic Regression": {
+   "\u0394 macro-F1 (bal \u2212 None)": -0.004,
+   "\u0394 accuracy (bal \u2212 None)": -0.0054
+  },
+  "Random Forest": {
+   "\u0394 macro-F1 (bal \u2212 None)": -0.001,
+   "\u0394 accuracy (bal \u2212 None)": -0.003
+  },
+  "SVM-RBF": {
+   "\u0394 macro-F1 (bal \u2212 None)": 0.0012,
+   "\u0394 accuracy (bal \u2212 None)": 0.0
+  }
+ },
+ "test": {
+  "Logistic Regression": {
+   "accuracy": 0.9188,
+   "macro_F1": 0.9306,
+   "weighted_F1": 0.919,
+   "val_macro_F1": 0.9335
+  },
+  "SVM-RBF": {
+   "accuracy": 0.9213,
+   "macro_F1": 0.9329,
+   "weighted_F1": 0.9215,
+   "val_macro_F1": 0.9399
+  },
+  "k-NN": {
+   "accuracy": 0.9149,
+   "macro_F1": 0.9271,
+   "weighted_F1": 0.9151,
+   "val_macro_F1": 0.9311
+  },
+  "Random Forest": {
+   "accuracy": 0.9168,
+   "macro_F1": 0.9305,
+   "weighted_F1": 0.9169,
+   "val_macro_F1": 0.9319
+  },
+  "Gradient Boosting (HGB)": {
+   "accuracy": 0.9173,
+   "macro_F1": 0.9295,
+   "weighted_F1": 0.9173,
+   "val_macro_F1": 0.9312
+  },
+  "MLP": {
+   "accuracy": 0.9183,
+   "macro_F1": 0.9285,
+   "weighted_F1": 0.9186,
+   "val_macro_F1": 0.9359
+  }
+ },
+ "per_class": {
+  "Barbunya": {
+   "precision": 0.9104,
+   "recall": 0.9242,
+   "F1": 0.9173,
+   "support": 198
+  },
+  "Bombay": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "F1": 1.0,
+   "support": 78
+  },
+  "Cali": {
+   "precision": 0.9277,
+   "recall": 0.9429,
+   "F1": 0.9352,
+   "support": 245
+  },
+  "Dermason": {
+   "precision": 0.9407,
+   "recall": 0.8947,
+   "F1": 0.9171,
+   "support": 532
+  },
+  "Horoz": {
+   "precision": 0.956,
+   "recall": 0.9355,
+   "F1": 0.9457,
+   "support": 279
+  },
+  "Seker": {
+   "precision": 0.9355,
+   "recall": 0.9539,
+   "F1": 0.9446,
+   "support": 304
+  },
+  "Sira": {
+   "precision": 0.8506,
+   "recall": 0.8914,
+   "F1": 0.8705,
+   "support": 396
+  }
+ },
+ "confusion_matrix": [
+  [
+   183,
+   0,
+   11,
+   0,
+   0,
+   1,
+   3
+  ],
+  [
+   0,
+   78,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   7,
+   0,
+   231,
+   0,
+   4,
+   2,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   476,
+   0,
+   11,
+   45
+  ],
+  [
+   1,
+   0,
+   7,
+   3,
+   261,
+   0,
+   7
+  ],
+  [
+   6,
+   0,
+   0,
+   2,
+   0,
+   290,
+   6
+  ],
+  [
+   4,
+   0,
+   0,
+   25,
+   8,
+   6,
+   353
+  ]
+ ],
+ "top_confused_pairs": [
+  [
+   "Dermason",
+   "Sira",
+   70
+  ],
+  [
+   "Barbunya",
+   "Cali",
+   18
+  ],
+  [
+   "Horoz",
+   "Sira",
+   15
+  ],
+  [
+   "Dermason",
+   "Seker",
+   13
+  ],
+  [
+   "Seker",
+   "Sira",
+   12
+  ],
+  [
+   "Cali",
+   "Horoz",
+   11
+  ]
+ ],
+ "n_test_errors": 160,
+ "pca_study": [
+  {
+   "k": 1,
+   "required": false,
+   "cum_var": 0.5559,
+   "val_macro_f1": 0.6053,
+   "test_macro_f1": 0.6314,
+   "test_acc": 0.6255
+  },
+  {
+   "k": 2,
+   "required": true,
+   "cum_var": 0.82,
+   "val_macro_f1": 0.8633,
+   "test_macro_f1": 0.87,
+   "test_acc": 0.8701
+  },
+  {
+   "k": 3,
+   "required": false,
+   "cum_var": 0.8991,
+   "val_macro_f1": 0.8722,
+   "test_macro_f1": 0.8837,
+   "test_acc": 0.8804
+  },
+  {
+   "k": 4,
+   "required": true,
+   "cum_var": 0.9504,
+   "val_macro_f1": 0.8928,
+   "test_macro_f1": 0.9005,
+   "test_acc": 0.8957
+  },
+  {
+   "k": 5,
+   "required": false,
+   "cum_var": 0.9774,
+   "val_macro_f1": 0.9415,
+   "test_macro_f1": 0.928,
+   "test_acc": 0.9163
+  },
+  {
+   "k": 6,
+   "required": false,
+   "cum_var": 0.989,
+   "val_macro_f1": 0.9405,
+   "test_macro_f1": 0.931,
+   "test_acc": 0.9193
+  },
+  {
+   "k": 8,
+   "required": true,
+   "cum_var": 0.9993,
+   "val_macro_f1": 0.9399,
+   "test_macro_f1": 0.9329,
+   "test_acc": 0.9213
+  },
+  {
+   "k": 10,
+   "required": false,
+   "cum_var": 0.9999,
+   "val_macro_f1": 0.9399,
+   "test_macro_f1": 0.9329,
+   "test_acc": 0.9213
+  },
+  {
+   "k": 12,
+   "required": false,
+   "cum_var": 1.0,
+   "val_macro_f1": 0.9399,
+   "test_macro_f1": 0.9329,
+   "test_acc": 0.9213
+  },
+  {
+   "k": 16,
+   "required": true,
+   "cum_var": 1.0,
+   "val_macro_f1": 0.9399,
+   "test_macro_f1": 0.9329,
+   "test_acc": 0.9213
+  }
+ ],
+ "k98": {
+  "val": 5,
+  "test": 5,
+  "required_grid_val": 8,
+  "best_val": 0.9399,
+  "best_test": 0.9329,
+  "thr98_val": 0.9211,
+  "thr98_test": 0.9143
+ },
+ "separability": [
+  {
+   "pair": "Dermason-Sira",
+   "test errors": 70,
+   "Area": 0.976,
+   "Perimeter": 0.978,
+   "MajorAxisLength": 0.968,
+   "MinorAxisLength": 0.949,
+   "Compactness": 0.728,
+   "AspectRation": 0.723,
+   "ShapeFactor1": 0.947,
+   "roundness": 0.79,
+   "best single feature": "Perimeter",
+   "max AUC": 0.978
+  },
+  {
+   "pair": "Barbunya-Cali",
+   "test errors": 18,
+   "Area": 0.649,
+   "Perimeter": 0.53,
+   "MajorAxisLength": 0.814,
+   "MinorAxisLength": 0.578,
+   "Compactness": 0.904,
+   "AspectRation": 0.895,
+   "ShapeFactor1": 0.598,
+   "roundness": 0.805,
+   "best single feature": "Compactness",
+   "max AUC": 0.904
+  },
+  {
+   "pair": "Horoz-Sira",
+   "test errors": 15,
+   "Area": 0.85,
+   "Perimeter": 0.927,
+   "MajorAxisLength": 0.966,
+   "MinorAxisLength": 0.661,
+   "Compactness": 0.993,
+   "AspectRation": 0.992,
+   "ShapeFactor1": 0.678,
+   "roundness": 0.99,
+   "best single feature": "Compactness",
+   "max AUC": 0.993
+  },
+  {
+   "pair": "Dermason-Seker",
+   "test errors": 13,
+   "Area": 0.876,
+   "Perimeter": 0.81,
+   "MajorAxisLength": 0.554,
+   "MinorAxisLength": 0.991,
+   "Compactness": 0.97,
+   "AspectRation": 0.97,
+   "ShapeFactor1": 0.992,
+   "roundness": 0.886,
+   "best single feature": "ShapeFactor1",
+   "max AUC": 0.992
+  },
+  {
+   "pair": "Bombay-Dermason",
+   "test errors": 0,
+   "Area": 1.0,
+   "Perimeter": 1.0,
+   "MajorAxisLength": 1.0,
+   "MinorAxisLength": 1.0,
+   "Compactness": 0.75,
+   "AspectRation": 0.737,
+   "ShapeFactor1": 1.0,
+   "roundness": 0.898,
+   "best single feature": "Area",
+   "max AUC": 1.0
+  },
+  {
+   "pair": "Horoz-Seker",
+   "test errors": 0,
+   "Area": 0.936,
+   "Perimeter": 0.982,
+   "MajorAxisLength": 0.998,
+   "MinorAxisLength": 0.844,
+   "Compactness": 1.0,
+   "AspectRation": 1.0,
+   "ShapeFactor1": 0.865,
+   "roundness": 0.996,
+   "best single feature": "Compactness",
+   "max AUC": 1.0
+  }
+ ],
+ "class_means": {
+  "Barbunya": {
+   "Area": 69804.1331,
+   "ConvexArea": 71025.7292,
+   "EquivDiameter": 297.311,
+   "Perimeter": 1046.1058,
+   "MinorAxisLength": 240.3094,
+   "MajorAxisLength": 370.0443,
+   "Compactness": 0.805,
+   "AspectRation": 1.5444,
+   "ShapeFactor1": 0.0054,
+   "roundness": 0.8002
+  },
+  "Bombay": {
+   "Area": 173485.0594,
+   "ConvexArea": 175813.1169,
+   "EquivDiameter": 468.9414,
+   "Perimeter": 1585.6191,
+   "MinorAxisLength": 374.3525,
+   "MajorAxisLength": 593.1521,
+   "Compactness": 0.7926,
+   "AspectRation": 1.5855,
+   "ShapeFactor1": 0.0034,
+   "roundness": 0.8644
+  },
+  "Cali": {
+   "Area": 75538.211,
+   "ConvexArea": 76688.5031,
+   "EquivDiameter": 309.5353,
+   "Perimeter": 1057.6343,
+   "MinorAxisLength": 236.3706,
+   "MajorAxisLength": 409.4995,
+   "Compactness": 0.7567,
+   "AspectRation": 1.7337,
+   "ShapeFactor1": 0.0055,
+   "roundness": 0.8459
+  },
+  "Dermason": {
+   "Area": 32118.7109,
+   "ConvexArea": 32498.4351,
+   "EquivDiameter": 201.6838,
+   "Perimeter": 665.2095,
+   "MinorAxisLength": 165.6571,
+   "MajorAxisLength": 246.5573,
+   "Compactness": 0.8191,
+   "AspectRation": 1.4905,
+   "ShapeFactor1": 0.0078,
+   "roundness": 0.9081
+  },
+  "Horoz": {
+   "Area": 53671.7328,
+   "ConvexArea": 54463.1011,
+   "EquivDiameter": 260.7916,
+   "Perimeter": 920.1086,
+   "MinorAxisLength": 184.1978,
+   "MajorAxisLength": 372.6939,
+   "Compactness": 0.7008,
+   "AspectRation": 2.0265,
+   "ShapeFactor1": 0.007,
+   "roundness": 0.7944
+  },
+  "Seker": {
+   "Area": 39881.3,
+   "ConvexArea": 40269.5673,
+   "EquivDiameter": 224.9484,
+   "Perimeter": 727.6724,
+   "MinorAxisLength": 201.9097,
+   "MajorAxisLength": 251.292,
+   "Compactness": 0.8968,
+   "AspectRation": 1.2452,
+   "ShapeFactor1": 0.0063,
+   "roundness": 0.9445
+  },
+  "Sira": {
+   "Area": 44729.1286,
+   "ConvexArea": 45273.0998,
+   "EquivDiameter": 238.3353,
+   "Perimeter": 796.4187,
+   "MinorAxisLength": 190.8002,
+   "MajorAxisLength": 299.3803,
+   "Compactness": 0.7973,
+   "AspectRation": 1.5701,
+   "ShapeFactor1": 0.0067,
+   "roundness": 0.8847
+  }
+ }
+}
