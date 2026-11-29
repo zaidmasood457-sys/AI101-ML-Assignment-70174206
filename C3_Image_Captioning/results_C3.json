@@ -1,0 +1,460 @@
+{
+ "seed": 42,
+ "hardware": {
+  "device": "cpu",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "threads": 2,
+  "gpu": "none"
+ },
+ "n_caption_lines": 40460,
+ "n_captions": 40455,
+ "n_images": 8091,
+ "split_images": [
+  6000,
+  1000,
+  1091
+ ],
+ "cap_len": {
+  "mean": 10.8,
+  "median": 10.0,
+  "p95": 18.0,
+  "max": 36
+ },
+ "vocab_before": 7383,
+ "vocab_after": 2542,
+ "token_coverage_pct": 97.49,
+ "top_words": [
+  [
+   "a",
+   47007
+  ],
+  [
+   "in",
+   14059
+  ],
+  [
+   "the",
+   13601
+  ],
+  [
+   "on",
+   8054
+  ],
+  [
+   "is",
+   6963
+  ],
+  [
+   "and",
+   6565
+  ],
+  [
+   "dog",
+   5981
+  ],
+  [
+   "with",
+   5743
+  ],
+  [
+   "man",
+   5331
+  ],
+  [
+   "of",
+   4947
+  ],
+  [
+   "two",
+   4201
+  ],
+  [
+   "white",
+   3017
+  ],
+  [
+   "black",
+   2869
+  ],
+  [
+   "boy",
+   2676
+  ],
+  [
+   "are",
+   2595
+  ]
+ ],
+ "V": 2546,
+ "test_oov_pct": 3.21,
+ "feature_extraction_min": 7.7,
+ "model1": {
+  "params": 2422770,
+  "epochs_run": 9,
+  "best_epoch": 6,
+  "best_val_loss": 2.792,
+  "train_min": 6.5,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 3.8202,
+    "val_loss": 3.1515,
+    "sec": 41.8143
+   },
+   {
+    "epoch": 2,
+    "train_loss": 3.0109,
+    "val_loss": 2.9348,
+    "sec": 40.9107
+   },
+   {
+    "epoch": 3,
+    "train_loss": 2.7811,
+    "val_loss": 2.8598,
+    "sec": 41.7054
+   },
+   {
+    "epoch": 4,
+    "train_loss": 2.6388,
+    "val_loss": 2.8153,
+    "sec": 42.269
+   },
+   {
+    "epoch": 5,
+    "train_loss": 2.5335,
+    "val_loss": 2.7975,
+    "sec": 42.7306
+   },
+   {
+    "epoch": 6,
+    "train_loss": 2.4517,
+    "val_loss": 2.792,
+    "sec": 45.9744
+   },
+   {
+    "epoch": 7,
+    "train_loss": 2.3834,
+    "val_loss": 2.7971,
+    "sec": 46.9848
+   },
+   {
+    "epoch": 8,
+    "train_loss": 2.3249,
+    "val_loss": 2.7969,
+    "sec": 43.8264
+   },
+   {
+    "epoch": 9,
+    "train_loss": 2.2733,
+    "val_loss": 2.8085,
+    "sec": 42.5957
+   }
+  ]
+ },
+ "model2": {
+  "params": 6683379,
+  "epochs_run": 9,
+  "best_epoch": 6,
+  "best_val_loss": 2.6799,
+  "train_min": 41.2,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 3.7986,
+    "val_loss": 3.1322,
+    "sec": 285.3813
+   },
+   {
+    "epoch": 2,
+    "train_loss": 3.0136,
+    "val_loss": 2.868,
+    "sec": 269.0943
+   },
+   {
+    "epoch": 3,
+    "train_loss": 2.7405,
+    "val_loss": 2.7615,
+    "sec": 272.0972
+   },
+   {
+    "epoch": 4,
+    "train_loss": 2.5534,
+    "val_loss": 2.712,
+    "sec": 272.6726
+   },
+   {
+    "epoch": 5,
+    "train_loss": 2.4025,
+    "val_loss": 2.6838,
+    "sec": 271.2578
+   },
+   {
+    "epoch": 6,
+    "train_loss": 2.2759,
+    "val_loss": 2.6799,
+    "sec": 284.1911
+   },
+   {
+    "epoch": 7,
+    "train_loss": 2.1588,
+    "val_loss": 2.6942,
+    "sec": 275.1685
+   },
+   {
+    "epoch": 8,
+    "train_loss": 2.0552,
+    "val_loss": 2.6921,
+    "sec": 278.8468
+   },
+   {
+    "epoch": 9,
+    "train_loss": 1.961,
+    "val_loss": 2.7185,
+    "sec": 265.9975
+   }
+  ]
+ },
+ "test": [
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "greedy",
+   "BLEU1": 0.5444,
+   "BLEU2": 0.3715,
+   "BLEU3": 0.2415,
+   "BLEU4": 0.1546,
+   "distinct_words": 395,
+   "avg_len": 11.5509,
+   "unique_captions": 946,
+   "unk_rate_pct": 0.4364,
+   "decode_sec": 10.9328
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=3",
+   "BLEU1": 0.5695,
+   "BLEU2": 0.3948,
+   "BLEU3": 0.2677,
+   "BLEU4": 0.181,
+   "distinct_words": 366,
+   "avg_len": 11.2832,
+   "unique_captions": 896,
+   "unk_rate_pct": 0.0894,
+   "decode_sec": 12.8229
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=5",
+   "BLEU1": 0.5772,
+   "BLEU2": 0.3989,
+   "BLEU3": 0.2715,
+   "BLEU4": 0.1843,
+   "distinct_words": 365,
+   "avg_len": 11.0257,
+   "unique_captions": 882,
+   "unk_rate_pct": 0.0831,
+   "decode_sec": 13.8313
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "greedy",
+   "BLEU1": 0.6004,
+   "BLEU2": 0.4269,
+   "BLEU3": 0.2923,
+   "BLEU4": 0.1968,
+   "distinct_words": 393,
+   "avg_len": 10.1549,
+   "unique_captions": 974,
+   "unk_rate_pct": 1.8774,
+   "decode_sec": 13.0163
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=3",
+   "BLEU1": 0.6142,
+   "BLEU2": 0.4395,
+   "BLEU3": 0.309,
+   "BLEU4": 0.2137,
+   "distinct_words": 388,
+   "avg_len": 10.2814,
+   "unique_captions": 963,
+   "unk_rate_pct": 0.8648,
+   "decode_sec": 15.5437
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=5",
+   "BLEU1": 0.6205,
+   "BLEU2": 0.4489,
+   "BLEU3": 0.3185,
+   "BLEU4": 0.2199,
+   "distinct_words": 397,
+   "avg_len": 10.2154,
+   "unique_captions": 954,
+   "unk_rate_pct": 0.6909,
+   "decode_sec": 21.7272
+  }
+ ],
+ "ref_distinct_all": 3338,
+ "ref_distinct_first": 1622,
+ "ref_len_first": 11.12,
+ "genericness": [
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "greedy",
+   "unique_captions": 946,
+   "top_caption": "a dog runs through the grass",
+   "top_caption_count": 21,
+   "pct_copied_from_train": 9.62,
+   "pct_starting_a_dog": 15.22
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=3",
+   "unique_captions": 896,
+   "top_caption": "a dog runs through the snow",
+   "top_caption_count": 11,
+   "pct_copied_from_train": 8.34,
+   "pct_starting_a_dog": 7.97
+  },
+  {
+   "model": "Model 1 (merge)",
+   "decoding": "beam k=5",
+   "unique_captions": 882,
+   "top_caption": "a dog runs through the snow",
+   "top_caption_count": 13,
+   "pct_copied_from_train": 9.53,
+   "pct_starting_a_dog": 8.71
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "greedy",
+   "unique_captions": 974,
+   "top_caption": "a basketball player in a white uniform is dribbling the ball",
+   "top_caption_count": 6,
+   "pct_copied_from_train": 7.15,
+   "pct_starting_a_dog": 12.83
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=3",
+   "unique_captions": 963,
+   "top_caption": "a man surfing a wave",
+   "top_caption_count": 8,
+   "pct_copied_from_train": 7.7,
+   "pct_starting_a_dog": 7.15
+  },
+  {
+   "model": "Model 2 (attention)",
+   "decoding": "beam k=5",
+   "unique_captions": 954,
+   "top_caption": "a man surfing a wave",
+   "top_caption_count": 9,
+   "pct_copied_from_train": 8.52,
+   "pct_starting_a_dog": 6.87
+  }
+ ],
+ "ref_pct_dog": 4.49,
+ "best_cfg": [
+  "Model 2 (attention)",
+  "beam k=5"
+ ],
+ "errors": {
+  "Model 1 (merge) | greedy": {
+   "colour not in any reference": 400,
+   "captions naming a colour": 598,
+   "captions with a gendered word": 644,
+   "main action not in any reference": 571,
+   "gender: male instead of female": 71,
+   "captions with a count word": 129,
+   "gender: female instead of male": 42,
+   "count word not in any reference": 67
+  },
+  "Model 1 (merge) | beam k=3": {
+   "colour not in any reference": 402,
+   "captions naming a colour": 616,
+   "captions with a gendered word": 587,
+   "main action not in any reference": 529,
+   "gender: male instead of female": 66,
+   "captions with a count word": 184,
+   "gender: female instead of male": 55,
+   "count word not in any reference": 102
+  },
+  "Model 2 (attention) | greedy": {
+   "colour not in any reference": 282,
+   "captions naming a colour": 490,
+   "captions with a gendered word": 584,
+   "main action not in any reference": 544,
+   "gender: male instead of female": 45,
+   "captions with a count word": 283,
+   "gender: female instead of male": 30,
+   "count word not in any reference": 136
+  },
+  "Model 2 (attention) | beam k=3": {
+   "colour not in any reference": 299,
+   "captions naming a colour": 533,
+   "captions with a gendered word": 600,
+   "main action not in any reference": 545,
+   "gender: male instead of female": 48,
+   "captions with a count word": 282,
+   "gender: female instead of male": 33,
+   "count word not in any reference": 137
+  }
+ },
+ "train_male_pct": 32.4,
+ "train_female_pct": 20.3,
+ "examples": [
+  {
+   "type": "good",
+   "image": "96973080_783e375945.jpg",
+   "best": "a dog runs through the snow",
+   "other": "a dog runs through the snow",
+   "ref": "a brown dog is running over snow near leafless trees",
+   "sbleu4": 1.0
+  },
+  {
+   "type": "good",
+   "image": "2978810122_183e60ff2d.jpg",
+   "best": "a man surfing a wave",
+   "other": "a surfer is surfing in the ocean",
+   "ref": "a man surfing a wave",
+   "sbleu4": 1.0
+  },
+  {
+   "type": "good",
+   "image": "3159447439_c1496cbaea.jpg",
+   "best": "two dogs are running through the grass",
+   "other": "a brown dog is running through the grass",
+   "ref": "two brown dogs are running through the green grass",
+   "sbleu4": 1.0
+  },
+  {
+   "type": "poor",
+   "image": "2743652730_d909c7ae82.jpg",
+   "best": "two children are playing in a pool",
+   "other": "a little girl in a pink shirt is taking a picture of water",
+   "ref": "a boy looks out the window at another boy who is spraying the window with water",
+   "sbleu4": 0.011
+  },
+  {
+   "type": "poor",
+   "image": "3482668767_66004ce736.jpg",
+   "best": "a woman in a blue shirt is sitting on a couch with a little girl in her hand",
+   "other": "a man in a white shirt is standing in front of a glass of paper",
+   "ref": "a family stands for a picture holding frames to their faces",
+   "sbleu4": 0.014
+  },
+  {
+   "type": "poor",
+   "image": "3640109324_3ce89e4d1a.jpg",
+   "best": "a man in a white shirt and a man in a white shirt and sunglasses looks at the camera",
+   "other": "a group of people are sitting on a bench in front of a crowd",
+   "ref": "a group of men carry a silver coffin",
+   "sbleu4": 0.016
+  }
+ ],
+ "timing_min": {
+  "features": 7.7,
+  "model1": 6.5,
+  "model2": 41.2
+ }
+}
